@@ -10,6 +10,14 @@ export interface Proyecto {
   slug: string;
   descripcion: string;
   descripcionLarga?: string;
+  /** Características explicadas para público general. */
+  caracteristicas?: string[];
+  /** Puntos a favor del proyecto. */
+  ventajas?: string[];
+  /** Limitaciones o cosas a tener en cuenta. */
+  consideraciones?: string[];
+  /** A quién le sirve el proyecto. */
+  idealPara?: string;
   imagen: string;
   enlace: string;
   tecnologias?: string[];

@@ -77,6 +77,24 @@ const data: PortfolioData = {
         "Digitaliza historias clínicas, turnos, recetas y estudios en una sola plataforma para consultorios y centros de salud.",
       descripcionLarga:
         "Sistema completo de gestión clínica desarrollado con React, TypeScript y Supabase, diseñado para digitalizar por completo el historial médico de los pacientes y modernizar la administración de consultorios y centros de salud. Permite crear y gestionar historias clínicas electrónicas con soporte para recetas digitales, órdenes de estudios y derivaciones a especialistas. El módulo de turnos automatiza la asignación de horarios y envía recordatorios inteligentes para reducir las ausencias. Los profesionales pueden acceder al historial completo de cada paciente desde cualquier dispositivo, con búsqueda avanzada y filtros por fecha, especialidad o diagnóstico. Todo respaldado por Supabase con autenticación segura y permisos por rol.",
+      caracteristicas: [
+        "Historia clínica digital con los datos del paciente en un solo lugar.",
+        "Agenda de turnos y recordatorios para reducir las ausencias.",
+        "Recetas, órdenes de estudios y derivaciones desde el mismo sistema.",
+        "Acceso con permisos para profesionales, administración y pacientes.",
+      ],
+      ventajas: [
+        "Menos papeles y planillas: todo queda ordenado y disponible.",
+        "El paciente puede consultar sus estudios sin pedir turno.",
+        "Ahorra tiempo en la atención diaria y facilita el seguimiento.",
+      ],
+      consideraciones: [
+        "Requiere cargar la información inicial de pacientes y profesionales.",
+        "Necesita conexión a internet y un plan de suscripción.",
+        "Pasar las historias en papel al sistema lleva tiempo y organización.",
+      ],
+      idealPara:
+        "Consultorios, clínicas y centros de salud que quieren ordenar la historia clínica y la agenda.",
       imagen: "kura",
       enlace: "https://kuramedical.com.ar",
       tecnologias: ["React", "TailwindCSS", "TypeScript", "Supabase"],
@@ -88,6 +106,24 @@ const data: PortfolioData = {
         "Centraliza socios, planes, asistencias y pagos para ordenar la operación diaria del gimnasio.",
       descripcionLarga:
         "Plataforma integral para la administración de gimnasios desarrollada con Astro y React, pensada para simplificar la gestión diaria de centros deportivos. Permite registrar socios, asignar planes de entrenamiento personalizados y hacer seguimiento detallado del progreso físico de cada miembro. El panel administrativo centraliza el control de asistencias, la gestión de pagos y la comunicación directa con los socios a través de notificaciones push y correo electrónico. También incluye un módulo de reporting que genera estadísticas de retención, asistencia y rendimiento, facilitando la toma de decisiones para los dueños del gimnasio.",
+      caracteristicas: [
+        "Registro de socios, planes y datos de contacto.",
+        "Rutinas semanales y seguimiento del progreso.",
+        "Control de asistencias y pagos de membresías.",
+        "Panel para entrenadores y administración.",
+      ],
+      ventajas: [
+        "Ordena la operación diaria y evita planillas sueltas.",
+        "Cada socio ve su rutina y su avance desde el celular.",
+        "Facilita el cobro y la comunicación con los socios.",
+      ],
+      consideraciones: [
+        "Hay que configurar planes, rutinas y horarios al empezar.",
+        "La carga inicial de socios lleva tiempo.",
+        "Funciona con conexión a internet.",
+      ],
+      idealPara:
+        "Gimnasios, centros de entrenamiento y espacios deportivos que necesitan ordenar socios, rutinas y cobros.",
       imagen: "espartagym",
       enlace: "https://www.espartagym.com",
       tecnologias: ["Astro", "React", "TailwindCSS"],
@@ -99,6 +135,23 @@ const data: PortfolioData = {
         "Permite reservar turnos online, automatizar recordatorios y reducir las ausencias.",
       descripcionLarga:
         "Sistema completo de reservas online construido desde cero con Astro y React, diseñado para profesionales que necesitan optimizar su agenda sin complicaciones. Cuenta con un panel de administración intuitivo desde donde se gestionan horarios, servicios y profesionales de forma centralizada. Los clientes pueden reservar turnos en segundos, recibir recordatorios automáticos por correo electrónico y sincronizar sus citas con Google Calendar y otras plataformas. Además, incluye un sistema de notificaciones inteligentes que reduce las inasistencias y permite reprogramar sobre la marcha. Todo el flujo está optimizado para funcionar tanto en dispositivos móviles como en escritorio, garantizando una experiencia fluida sin importar desde dónde se acceda.",
+      caracteristicas: [
+        "Reservas online las 24 horas desde el celular.",
+        "Agenda y panel para administrar horarios y servicios.",
+        "Recordatorios automáticos por email para reducir ausencias.",
+        "Pagos y suscripciones para el negocio.",
+      ],
+      ventajas: [
+        "Los clientes reservan solos y no dependen de llamadas.",
+        "Menos ausencias gracias a los recordatorios.",
+        "Da una imagen más profesional y ordenada.",
+      ],
+      consideraciones: [
+        "Requiere configurar servicios, horarios y profesionales.",
+        "Los clientes tienen que usar el sistema online.",
+        "Tiene un costo mensual según el plan.",
+      ],
+      idealPara: "Consultorios, profesionales y negocios de servicios que trabajan con turnos.",
       imagen: "turnomaster",
       enlace: "https://www.turnomaster.com.ar/",
       tecnologias: ["Astro", "React", "TailwindCSS"],
@@ -110,6 +163,24 @@ const data: PortfolioData = {
         "Presenta el catálogo, la maquinaria y las novedades de la empresa en una web institucional rápida y clara.",
       descripcionLarga:
         "Web corporativa moderna construida con Astro y TailwindCSS para El Socorro SRL, una empresa del sector agropecuario con amplia trayectoria zonal. El sitio presenta un catálogo completo de productos y servicios agrícolas organizado por categorías, con fotos de alta calidad, descripciones técnicas y precios de referencia. Incluye una galería interactiva de maquinaria y proyectos realizados, un blog con noticias del sector y un formulario de contacto inteligente que deriva las consultas al área correspondiente. Todo el sitio está optimizado para SEO con meta tags, Open Graph y datos estructurados, logrando un excelente rendimiento en buscadores y una experiencia de navegación fluida tanto en desktop como en dispositivos móviles.",
+      caracteristicas: [
+        "Catálogo de productos y servicios organizado por categorías.",
+        "Galería de maquinaria, cultivos y trabajos realizados.",
+        "Novedades y contacto directo desde la web.",
+        "Diseño adaptable a celular y computadora.",
+      ],
+      ventajas: [
+        "Muestra la empresa de forma profesional y clara.",
+        "Los clientes encuentran la información sin llamar.",
+        "Es fácil de actualizar y está pensada para aparecer en Google.",
+      ],
+      consideraciones: [
+        "No es una tienda online: no se compra desde la web.",
+        "Necesita fotos y textos actualizados para lucirse.",
+        "Requiere mantenimiento si cambian productos o novedades.",
+      ],
+      idealPara:
+        "Empresas agrícolas, ganaderas, industriales o familiares que necesitan mostrar lo que hacen.",
       imagen: "elsocorro",
       enlace: "https://elsocorrosrl.com",
       tecnologias: ["Astro", "TailwindCSS"],
@@ -121,6 +192,24 @@ const data: PortfolioData = {
         "Reúne carreras, inscripción, la muestra de astronomía y los videojuegos educativos en un solo sitio.",
       descripcionLarga:
         "Sitio institucional de la Escuela Superior El Nacional con las carreras, la inscripción y la difusión de un taller de introducción a la programación. Incluye la muestra «Astrónomos por un día», un catálogo de videojuegos educativos creados por estudiantes y su reproducción en el navegador con Pyodide y WebAssembly. El contenido se administra desde módulos de datos y la navegación conserva los enlaces históricos.",
+      caracteristicas: [
+        "Información de carreras, inscripción y contacto.",
+        "Página de la muestra «Astrónomos por un día».",
+        "Catálogo de videojuegos educativos creados por estudiantes.",
+        "Juegos que se pueden probar en el navegador.",
+      ],
+      ventajas: [
+        "Centraliza toda la información institucional en un solo lugar.",
+        "Ayuda a difundir carreras, talleres y proyectos.",
+        "Los juegos hacen la propuesta más atractiva para los estudiantes.",
+      ],
+      consideraciones: [
+        "El contenido institucional necesita actualizarse cada año.",
+        "Los juegos pueden tardar unos segundos en cargar.",
+        "Requiere coordinación con el equipo de la institución.",
+      ],
+      idealPara:
+        "Escuelas, institutos y universidades que quieren mostrar su oferta y sus proyectos.",
       imagen: "nivelsuperior",
       enlace: "https://nivelsuperiorelnacional.vercel.app",
       tecnologias: ["Astro", "React", "TailwindCSS", "TypeScript"],
@@ -133,6 +222,24 @@ const data: PortfolioData = {
         "Proyecto personal: visualiza inflación, dólar y riesgo país con datos públicos actualizados.",
       descripcionLarga:
         "Visualizador interactivo de indicadores económicos argentinos construido con Astro y React, diseñado para mantenerte al tanto de la compleja realidad económica del país con datos siempre actualizados. Consume múltiples APIs públicas en tiempo real para mostrar inflación, cotización del dólar oficial y blue, índices de riesgo país, tasas de interés y reservas del Banco Central. Los datos se presentan mediante gráficos dinámicos interactivos que permiten filtrar por rango de fechas, comparar indicadores entre sí y visualizar tendencias históricas. Incluye alertas personalizables para recibir notificaciones cuando ciertos indicadores alcanzan valores críticos, y un modo oscuro para facilitar la lectura nocturna.",
+      caracteristicas: [
+        "Dólar oficial, blue, inflación y riesgo país en un solo lugar.",
+        "Gráficos para comparar períodos y ver tendencias.",
+        "Alertas para seguir indicadores importantes.",
+        "Modo oscuro y diseño simple para leer rápido.",
+      ],
+      ventajas: [
+        "Datos claros y actualizados sin buscar en varias páginas.",
+        "Es gratis y se puede usar desde el celular.",
+        "Ayuda a entender la coyuntura sin ser economista.",
+      ],
+      consideraciones: [
+        "Depende de APIs públicas: si una falla, puede demorar.",
+        "No es asesoramiento financiero ni una recomendación de inversión.",
+        "Los datos pueden tener unos minutos de diferencia.",
+      ],
+      idealPara:
+        "Personas, estudiantes y periodistas que quieren seguir los indicadores económicos de Argentina.",
       imagen: "argentista",
       enlace: "https://argentista.vercel.app",
       tecnologias: ["Astro", "React", "TailwindCSS"],

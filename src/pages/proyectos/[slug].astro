@@ -44,7 +44,7 @@ const workSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   name: proyecto.nombre,
-  description: proyecto.descripcionLarga ?? proyecto.descripcion,
+  description: proyecto.descripcion,
   image: imageUrl,
   url: pageUrl,
   creator: { "@id": `${site}/#persona` },
@@ -131,25 +131,81 @@ const workSchema = JSON.stringify({
   </section>
 
   <section class="relative">
-    <div class="grid min-w-0 gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+    <div class="grid min-w-0 gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
       <div class="min-w-0" data-reveal>
-        <p class="text-xs font-semibold tracking-widest text-acento uppercase">Sobre el proyecto</p>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">En detalle</p>
         <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-          Qué resuelve {proyecto.nombre}
+          Qué hace {proyecto.nombre}
         </h2>
-        <p class="mt-6 max-w-3xl text-base leading-relaxed text-claro/70">
-          {proyecto.descripcionLarga ?? proyecto.descripcion}
-        </p>
+
+        {proyecto.caracteristicas && proyecto.caracteristicas.length > 0 && (
+          <div class="mt-8">
+            <h3 class="text-xl font-bold">Características</h3>
+            <ul class="mt-4 space-y-3">
+              {proyecto.caracteristicas.map((item) => (
+                <li class="flex items-start gap-3 text-base leading-relaxed text-claro/70">
+                  <Icon name="ph:check-circle" class="mt-1 size-5 shrink-0 text-acento" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {proyecto.ventajas && proyecto.ventajas.length > 0 && (
+          <div class="mt-10">
+            <h3 class="text-xl font-bold">Ventajas</h3>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              {proyecto.ventajas.map((item) => (
+                <li class="flex items-start gap-3 rounded-xl border border-borde bg-superficie/60 p-4 text-sm leading-relaxed text-claro/70">
+                  <Icon name="ph:thumbs-up" class="mt-0.5 size-5 shrink-0 text-acento" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {proyecto.idealPara && (
+          <div class="mt-10 rounded-2xl border border-acento/30 bg-acento/5 p-6">
+            <p class="text-xs font-semibold tracking-widest text-acento uppercase">Ideal para</p>
+            <p class="mt-2 text-lg font-semibold leading-relaxed text-claro">
+              {proyecto.idealPara}
+            </p>
+          </div>
+        )}
       </div>
 
-      <aside
-        class="rounded-2xl border border-borde bg-superficie/60 p-6"
-        data-reveal
-        data-reveal-delay="100"
-      >
+      <aside class="space-y-6">
+        {proyecto.consideraciones && proyecto.consideraciones.length > 0 && (
+          <div
+            class="rounded-2xl border border-borde bg-superficie/60 p-6"
+            data-reveal
+            data-reveal-delay="100"
+          >
+            <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
+              A tener en cuenta
+            </p>
+            <ul class="mt-4 space-y-3">
+              {proyecto.consideraciones.map((item) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-claro/70">
+                  <Icon name="ph:info" class="mt-0.5 size-5 shrink-0 text-claro/40" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {proyecto.tecnologias && proyecto.tecnologias.length > 0 && (
-          <>
-            <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Stack</p>
+          <details
+            class="rounded-2xl border border-borde bg-superficie/60 p-6"
+            data-reveal
+            data-reveal-delay="150"
+          >
+            <summary class="cursor-pointer text-xs font-semibold tracking-widest text-claro/40 uppercase transition-colors duration-300 ease-fluid hover:text-claro">
+              Ficha técnica
+            </summary>
             <ul class="mt-4 flex flex-wrap gap-2">
               {proyecto.tecnologias.map((tecnologia) => (
                 <li class="inline-flex items-center gap-2 rounded-full border border-borde bg-elevada/50 px-3 py-1 text-xs font-medium text-claro/70">
@@ -165,19 +221,25 @@ const workSchema = JSON.stringify({
                 </li>
               ))}
             </ul>
-          </>
+          </details>
         )}
 
-        <p class="mt-6 text-xs font-semibold tracking-widest text-claro/40 uppercase">Enlace</p>
-        <a
-          href={proyecto.enlace}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-3 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+        <div
+          class="rounded-2xl border border-borde bg-superficie/60 p-6"
+          data-reveal
+          data-reveal-delay="200"
         >
-          Visitar el sitio
-          <Icon name="ph:arrow-up-right" class="size-4" />
-        </a>
+          <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Enlace</p>
+          <a
+            href={proyecto.enlace}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+          >
+            Visitar el sitio
+            <Icon name="ph:arrow-up-right" class="size-4" />
+          </a>
+        </div>
       </aside>
     </div>
   </section>
