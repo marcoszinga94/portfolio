@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/proyectos/:slug",
+      "destination": "/proyectos/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/desarrollo-web-argentina",
       "destination": "/desarrollo-web-argentina/",
       "permanent": true

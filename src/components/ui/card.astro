@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { proyecto, featured = false, wide = false, index } = Astro.props;
+const detailHref = `/proyectos/${proyecto.slug}/`;
 
 const articleClass = `relative flex h-full flex-col overflow-hidden rounded-2xl border border-borde bg-superficie/70 transition-all duration-500 ease-fluid group-hover:-translate-y-1 group-hover:border-acento/40 ${
   featured ? "lg:flex-row" : ""
@@ -30,11 +31,9 @@ const bodyClass = featured
 ---
 
 <a
-  href={proyecto.enlace}
-  target="_blank"
-  rel="noopener noreferrer"
+  href={detailHref}
   class="group block h-full min-w-0"
-  aria-label={`Ver el proyecto ${proyecto.nombre}`}
+  aria-label={`Ver el caso de ${proyecto.nombre}`}
 >
   <article class={articleClass}>
     <div class={mediaClass}>

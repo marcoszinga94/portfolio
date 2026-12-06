@@ -6,6 +6,8 @@ export interface TimelineItem {
 
 export interface Proyecto {
   nombre: string;
+  /** Slug de la página de caso: /proyectos/<slug>/ */
+  slug: string;
   descripcion: string;
   descripcionLarga?: string;
   imagen: string;

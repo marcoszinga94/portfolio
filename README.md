@@ -13,7 +13,7 @@
 
 - **Landing de una página:** hero, servicios, proyectos, proceso, métricas, sobre mí, experiencia, FAQ y contacto.
 - **Contenido centralizado:** textos, proyectos, apps, lenguajes y servicios viven en `src/data/cv.ts`.
-- **Proyectos públicos:** solo se muestran los marcados como públicos con URL funcional; cada tarjeta incluye descripción, stack y captura.
+- **Proyectos públicos:** solo se muestran los marcados como públicos con URL funcional; cada tarjeta incluye descripción, stack, captura y una página de caso propia en `/proyectos/<slug>/`.
 - **Apps instalables:** sección con instaladores de escritorio publicados en GitHub Releases.
 - **Stack real:** los lenguajes salen del desglose de los repositorios públicos de GitHub.
 - **SEO técnico:** título y descripción por página, canonical, Open Graph, JSON-LD (WebSite, ProfessionalService, Person), sitemap y `robots.txt`.

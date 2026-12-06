@@ -41,15 +41,13 @@ const metricas = data.metricas.map((metrica) =>
         <div class="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
           {proyectosPublicos.map((proyecto) => (
             <a
-              href={proyecto.enlace}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`/proyectos/${proyecto.slug}/`}
               class="group flex items-center justify-between gap-4 border-b border-borde/60 py-3 text-base font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
             >
               {proyecto.nombre}
               <Icon
-                name="ph:arrow-up-right"
-                class="size-4 shrink-0 text-claro/30 transition-all duration-300 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acento"
+                name="ph:arrow-right"
+                class="size-4 shrink-0 text-claro/30 transition-all duration-300 ease-fluid group-hover:translate-x-0.5 group-hover:text-acento"
               />
             </a>
           ))}

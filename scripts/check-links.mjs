@@ -4,6 +4,10 @@ const site = (process.env.PUBLIC_SITE_URL ?? "https://marcoszingaretti.com.ar").
 
 const urls = new Set([
   ...proyectosPublicos.map((proyecto) => proyecto.enlace),
+  ...proyectosPublicos.flatMap((proyecto) => [
+    `${site}/proyectos/${proyecto.slug}/`,
+    `${site}/proyectos/${proyecto.slug}`,
+  ]),
   ...instalablesPublicos.map((instalable) => instalable.enlace),
   ...data.socialLinks.filter((link) => link.name !== "Email").map((link) => link.url),
   `${site}/`,

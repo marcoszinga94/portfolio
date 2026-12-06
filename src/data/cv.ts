@@ -72,6 +72,7 @@ const data: PortfolioData = {
   proyectos: [
     {
       nombre: "Kura Medical",
+      slug: "kura-medical",
       descripcion:
         "Digitaliza historias clínicas, turnos, recetas y estudios en una sola plataforma para consultorios y centros de salud.",
       descripcionLarga:
@@ -82,6 +83,7 @@ const data: PortfolioData = {
     },
     {
       nombre: "EspartaGym",
+      slug: "espartagym",
       descripcion:
         "Centraliza socios, planes, asistencias y pagos para ordenar la operación diaria del gimnasio.",
       descripcionLarga:
@@ -92,6 +94,7 @@ const data: PortfolioData = {
     },
     {
       nombre: "TurnoMaster",
+      slug: "turnomaster",
       descripcion:
         "Permite reservar turnos online, automatizar recordatorios y reducir las ausencias.",
       descripcionLarga:
@@ -102,6 +105,7 @@ const data: PortfolioData = {
     },
     {
       nombre: "El Socorro",
+      slug: "el-socorro",
       descripcion:
         "Presenta el catálogo, la maquinaria y las novedades de la empresa en una web institucional rápida y clara.",
       descripcionLarga:
@@ -112,6 +116,7 @@ const data: PortfolioData = {
     },
     {
       nombre: "Nivel Superior El Nacional",
+      slug: "nivel-superior-el-nacional",
       descripcion:
         "Reúne carreras, inscripción, la muestra de astronomía y los videojuegos educativos en un solo sitio.",
       descripcionLarga:
@@ -123,6 +128,7 @@ const data: PortfolioData = {
     },
     {
       nombre: "Argentista",
+      slug: "argentista",
       descripcion:
         "Proyecto personal: visualiza inflación, dólar y riesgo país con datos públicos actualizados.",
       descripcionLarga:
