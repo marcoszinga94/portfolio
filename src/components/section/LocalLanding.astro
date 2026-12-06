@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import data, { proyectosPublicos } from "../../data/cv";
+import LocationText from "../ui/LocationText.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import WhatsAppButton from "../ui/WhatsAppButton.astro";
 
@@ -66,7 +67,7 @@ const breadcrumbSchema = JSON.stringify({
     <div class="flex flex-wrap items-center gap-3">
       <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
         <span class="size-1.5 rounded-full bg-acento"></span>
-        {ubicacion}
+        <LocationText text={ubicacion} current={ciudad} />
       </span>
       <span class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
         Desarrollo web y software
@@ -79,7 +80,9 @@ const breadcrumbSchema = JSON.stringify({
 
     <div class="max-w-[680px] space-y-4 text-lg leading-relaxed text-claro/70">
       {intro.map((parrafo) => (
-        <p>{parrafo}</p>
+        <p>
+          <LocationText text={parrafo} current={ciudad} />
+        </p>
       ))}
     </div>
 
@@ -178,7 +181,9 @@ const breadcrumbSchema = JSON.stringify({
     />
 
     <div class="mt-12 rounded-2xl border border-borde bg-superficie/60 p-6 sm:p-8" data-reveal>
-      <p class="max-w-3xl text-base leading-relaxed text-claro/70">{caso.texto}</p>
+      <p class="max-w-3xl text-base leading-relaxed text-claro/70">
+        <LocationText text={caso.texto} current={ciudad} />
+      </p>
 
       <a
         href={caso.enlace}
@@ -219,7 +224,7 @@ const breadcrumbSchema = JSON.stringify({
         </summary>
 
         <p class="max-w-2xl pr-8 pb-6 pl-8 text-base leading-relaxed text-claro/70">
-          {item.respuesta}
+          <LocationText text={item.respuesta} current={ciudad} />
         </p>
       </details>
     ))}

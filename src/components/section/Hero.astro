@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import CallToActionButtons from "../ui/CallToActionButtons.astro";
+import LocationText from "../ui/LocationText.astro";
 import Marquee from "../ui/Marquee.astro";
 import data, { proyectosPublicos, instalablesPublicos } from "../../data/cv";
 import selfie from "../../assets/selfie.webp";
@@ -30,9 +31,7 @@ const stack = data.lenguajes.map((lenguaje) => lenguaje.nombre);
       </h1>
 
       <p class="max-w-[680px] text-lg leading-relaxed text-claro/70" data-reveal>
-        Diseño y desarrollo webs, sistemas y plataformas para negocios de La Carlota, Córdoba y de
-        toda Argentina. Trabajo de forma remota con clientes de todo el país, de la idea al
-        lanzamiento.
+        <LocationText text="Diseño y desarrollo webs, sistemas y plataformas para negocios de La Carlota, Córdoba y de toda Argentina. Trabajo de forma remota con clientes de todo el país, de la idea al lanzamiento." />
       </p>
 
       <div data-reveal data-reveal-delay="120">

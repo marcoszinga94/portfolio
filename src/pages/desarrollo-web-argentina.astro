@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import data, { proyectosPublicos } from "../data/cv";
+import LocationText from "../components/ui/LocationText.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import Card from "../components/ui/card.astro";
 import WhatsAppButton from "../components/ui/WhatsAppButton.astro";
@@ -104,9 +105,10 @@ const destacados = proyectosPublicos.slice(0, 3);
 
       <div class="max-w-[680px] space-y-4 text-lg leading-relaxed text-claro/70">
         <p>
-          Trabajo con empresas, profesionales y emprendedores de todo el país. Desde La Carlota,
-          Córdoba, desarrollo webs y sistemas a medida para negocios de Córdoba, Buenos Aires,
-          Rosario, Mendoza y cualquier punto de Argentina.
+          <LocationText
+            text="Trabajo con empresas, profesionales y emprendedores de todo el país. Desde La Carlota, Córdoba, desarrollo webs y sistemas a medida para negocios de Córdoba, Buenos Aires, Rosario, Mendoza y cualquier punto de Argentina."
+            current="Argentina"
+          />
         </p>
         <p>
           Todo el proceso es remoto: videollamadas, avances por etapas y comunicación directa por
@@ -288,7 +290,7 @@ const destacados = proyectosPublicos.slice(0, 3);
             </summary>
 
             <p class="max-w-2xl pr-8 pb-6 pl-8 text-base leading-relaxed text-claro/70">
-              {item.respuesta}
+              <LocationText text={item.respuesta} current="Argentina" />
             </p>
           </details>
         ))}

@@ -1,0 +1,38 @@
+---
+interface Props {
+  text: string;
+  /** Ubicación de la página actual: no se enlaza a sí misma. */
+  current?: string;
+}
+
+const { text, current } = Astro.props;
+
+const LINKS: Record<string, string> = {
+  "La Carlota": "/desarrollo-web-la-carlota/",
+  Córdoba: "/desarrollo-web-cordoba/",
+  Argentina: "/desarrollo-web-argentina/",
+};
+
+const parts = text.split(/(La Carlota|Córdoba|Argentina)/g).map((part) => {
+  const href = LINKS[part];
+
+  if (!href || part === current) {
+    return { text: part, href: null };
+  }
+
+  return { text: part, href };
+});
+---
+
+{parts.map((part) =>
+  part.href ? (
+    <a
+      href={part.href}
+      class="font-semibold text-claro/70 underline-offset-4 transition-colors duration-300 ease-fluid hover:text-acento"
+    >
+      {part.text}
+    </a>
+  ) : (
+    part.text
+  ),
+)}
