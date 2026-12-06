@@ -31,9 +31,17 @@ const EMAIL = "marcoszinga94@gmail.com";
 const PHONE = "+5493584406950";
 const GITHUB = "https://github.com/marcoszinga94";
 const INSTAGRAM = "https://www.instagram.com/marcosfzinga/";
+const FACEBOOK = "https://www.facebook.com/Marcoszinga/";
+const GOOGLE_BUSINESS =
+  "https://www.google.com/maps/search/?api=1&query=Marcos%20Zingaretti%20-%20Desarrollo%20Web%20y%20Software%2C%20La%20Carlota%2C%20C%C3%B3rdoba";
 
 // Sumar LinkedIn cuando esté disponible.
-const sameAs = [GITHUB, INSTAGRAM];
+const sameAs = [GITHUB, INSTAGRAM, FACEBOOK, GOOGLE_BUSINESS];
+const GEO = {
+  "@type": "GeoCoordinates",
+  latitude: -33.4179364,
+  longitude: -63.2934951,
+};
 const knowsAbout = [
   "Desarrollo web",
   "Software a medida",
@@ -89,10 +97,20 @@ const jsonLd = JSON.stringify({
         "@type": "PostalAddress",
         addressLocality: "La Carlota",
         addressRegion: "Córdoba",
+        postalCode: "X2670",
         addressCountry: "AR",
       },
+      geo: GEO,
+      hasMap: GOOGLE_BUSINESS,
       priceRange: "$$",
       currenciesAccepted: "ARS",
+      serviceType: [
+        "Desarrollo web",
+        "Diseño web",
+        "Software a medida",
+        "Aplicaciones de escritorio",
+        "Mantenimiento web",
+      ],
       areaServed,
       knowsAbout,
       sameAs,

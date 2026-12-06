@@ -4,15 +4,27 @@ import data, { proyectosPublicos } from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
 import WhatsAppButton from "../ui/WhatsAppButton.astro";
 
+interface CasoLocal {
+  eyebrow: string;
+  titulo: string;
+  texto: string;
+  enlace: string;
+  etiqueta: string;
+}
+
 interface Props {
   ciudad: string;
   provincia: string;
   heading: string;
   intro: string[];
   faqs: { pregunta: string; respuesta: string }[];
+  caso?: CasoLocal;
 }
 
-const { ciudad, provincia, heading, intro, faqs } = Astro.props;
+const { ciudad, provincia, heading, intro, faqs, caso } = Astro.props;
+const faqIndex = caso ? "04" : "03";
+const contactIndex = caso ? "05" : "04";
+const ubicacion = `${ciudad}${provincia && provincia !== ciudad ? `, ${provincia}` : ""}, Argentina`;
 
 const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -54,7 +66,7 @@ const breadcrumbSchema = JSON.stringify({
     <div class="flex flex-wrap items-center gap-3">
       <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
         <span class="size-1.5 rounded-full bg-acento"></span>
-        {ciudad}, {provincia}
+        {ubicacion}
       </span>
       <span class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
         Desarrollo web y software
@@ -84,7 +96,7 @@ const breadcrumbSchema = JSON.stringify({
 
       <a
         href="/#proyectos"
-        class="group inline-flex items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+        class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
       >
         Ver proyectos
         <Icon
@@ -100,7 +112,7 @@ const breadcrumbSchema = JSON.stringify({
   <SectionHeading
     index="01"
     eyebrow="Servicios"
-    title={`Qué puedo hacer por tu negocio en ${ciudad}`}
+    title={`Qué puedo hacer por tu negocio en ${ciudad}, Argentina`}
     description="Soluciones digitales a medida, desde la idea hasta el soporte continuo."
   />
 
@@ -156,12 +168,37 @@ const breadcrumbSchema = JSON.stringify({
   </div>
 </section>
 
+{caso && (
+  <section id="local-caso" class="relative scroll-mt-28">
+    <SectionHeading
+      index="03"
+      eyebrow={caso.eyebrow}
+      title={caso.titulo}
+      description="Un proyecto real, con resultados concretos."
+    />
+
+    <div class="mt-12 rounded-2xl border border-borde bg-superficie/60 p-6 sm:p-8" data-reveal>
+      <p class="max-w-3xl text-base leading-relaxed text-claro/70">{caso.texto}</p>
+
+      <a
+        href={caso.enlace}
+        target={caso.enlace.startsWith("http") ? "_blank" : undefined}
+        rel={caso.enlace.startsWith("http") ? "noopener noreferrer" : undefined}
+        class="mt-6 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+      >
+        {caso.etiqueta}
+        <Icon name="ph:arrow-up-right" class="size-4" />
+      </a>
+    </div>
+  </section>
+)}
+
 <section id="local-preguntas" class="relative scroll-mt-28">
   <SectionHeading
-    index="03"
+    index={faqIndex}
     eyebrow="Preguntas"
     title="Preguntas frecuentes"
-    description={`Lo que suelen consultarme los negocios de ${ciudad}.`}
+    description={`Lo que suelen consultarme los negocios de ${ciudad}, Argentina.`}
   />
 
   <div class="mt-12 border-t border-borde">
@@ -195,7 +232,7 @@ const breadcrumbSchema = JSON.stringify({
     data-reveal
   >
     <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
-      <span>04</span>
+      <span>{contactIndex}</span>
       <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
       <span>Contacto</span>
     </p>
@@ -216,7 +253,7 @@ const breadcrumbSchema = JSON.stringify({
 
       <a
         href="/"
-        class="group inline-flex items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+        class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
       >
         <Icon
           name="ph:arrow-left"
