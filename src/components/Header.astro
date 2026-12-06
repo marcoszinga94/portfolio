@@ -82,6 +82,8 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
 
 <div
   id="mobileMenu"
+  inert
+  aria-hidden="true"
   class="motion-menu pointer-events-none fixed inset-0 z-40 bg-black/80 opacity-0 backdrop-blur-3xl lg:hidden"
 >
   <nav
@@ -158,6 +160,7 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
 
   function setOpen(next: boolean) {
     if (!menuButton || !mobileMenu) return;
+    const hadFocus = mobileMenu.contains(document.activeElement);
     isOpen = next;
     menuButton.classList.toggle("is-open", next);
     mobileMenu.classList.toggle("is-open", next);
@@ -167,13 +170,32 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
     document.documentElement.classList.toggle("menu-open", next);
     document.getElementById("contenido")?.toggleAttribute("inert", next);
     document.querySelector("footer")?.toggleAttribute("inert", next);
-    if (next) mobileMenu.querySelector<HTMLAnchorElement>("a")?.focus();
+    mobileMenu.toggleAttribute("inert", !next);
+    mobileMenu.setAttribute("aria-hidden", String(!next));
+
+    if (next) {
+      mobileMenu.querySelector<HTMLAnchorElement>("a")?.focus();
+    } else if (hadFocus) {
+      menuButton.focus();
+    }
   }
 
   menuButton?.addEventListener("click", () => setOpen(!isOpen));
 
   mobileMenu?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
+  });
+
+  mobileMenu?.addEventListener("click", (event) => {
+    if (!isOpen) return;
+    const target = event.target as Element | null;
+    if (target?.closest("a")) return;
+    setOpen(false);
+  });
+
+  const desktopQuery = window.matchMedia("(min-width: 1024px)");
+  desktopQuery.addEventListener("change", (event) => {
+    if (event.matches && isOpen) setOpen(false);
   });
 
   document.addEventListener("keydown", (event) => {

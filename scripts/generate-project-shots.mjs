@@ -34,6 +34,23 @@ const proyectos = only ? proyectosPublicos.filter((p) => p.imagen === only) : pr
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+async function isReachable(url) {
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: { "user-agent": UA },
+      signal: AbortSignal.timeout(15000),
+    });
+
+    // 403/429 suelen ser bloqueos a bots: dejamos que Chromium lo intente.
+    if (response.status === 403 || response.status === 429) return true;
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 function findChrome() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -171,6 +188,10 @@ try {
     const outFile = path.join(OUT_DIR, `${proyecto.imagen}.webp`);
     process.stdout.write(`  • ${proyecto.nombre.padEnd(14)} ${proyecto.enlace} … `);
     try {
+      if (!(await isReachable(proyecto.enlace))) {
+        throw new Error("la URL no responde o devuelve un error");
+      }
+
       const loaded = cdp.once("Page.loadEventFired");
       await cdp.send("Page.navigate", { url: proyecto.enlace });
       await loaded.catch(() => {});

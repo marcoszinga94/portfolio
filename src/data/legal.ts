@@ -108,7 +108,7 @@ export const legalDocuments: LegalDoc[] = [
         title: "Propiedad intelectual",
         paragraphs: [
           "Una vez abonado el proyecto, el sitio o sistema y los contenidos entregados pasan a ser de tu propiedad.",
-          "Me reservo el derecho de mostrar el trabajo en mi portafolio, salvo que pidamos lo contrario por escrito.",
+          "Me reservo el derecho de mostrar el trabajo en mi portafolio, salvo que me pidas lo contrario por escrito.",
           "Las librerías y herramientas de terceros se integran respetando sus propias licencias.",
         ],
       },

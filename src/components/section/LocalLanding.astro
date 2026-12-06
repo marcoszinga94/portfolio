@@ -15,7 +15,8 @@ interface Props {
 const { ciudad, provincia, heading, intro, faqs } = Astro.props;
 
 const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
-const pageUrl = `${site}${Astro.url.pathname}`.replace(/\/$/, "");
+const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const pageUrl = `${site}${pathname}`;
 
 const whatsapp = data.socialLinks.find((s) => s.name === "WhatsApp")!;
 const waUrl = `${whatsapp.url}?text=${encodeURIComponent(
@@ -204,8 +205,7 @@ const breadcrumbSchema = JSON.stringify({
     </h2>
 
     <p class="mx-auto mt-4 max-w-xl leading-relaxed text-claro/70">
-      Sin costo y sin compromiso. Trabajo con negocios de {ciudad} y de toda la provincia de
-      Córdoba.
+      Sin costo y sin compromiso. Trabajo con negocios de {ciudad} y de toda la provincia.
     </p>
 
     <div class="mt-10 flex flex-wrap items-center justify-center gap-6">

@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/desarrollo-web-cordoba",
+      "destination": "/desarrollo-web-cordoba/",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web-la-carlota",
+      "destination": "/desarrollo-web-la-carlota/",
+      "permanent": true
+    }
+  ]
+}

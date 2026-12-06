@@ -39,9 +39,11 @@ const stack = data.lenguajes.map((lenguaje) => lenguaje.nombre);
       </div>
 
       <p class="flex items-center gap-2 text-sm text-claro/60" data-reveal data-reveal-delay="200">
-        <Icon name="ph:check-circle" class="size-4 shrink-0 text-acento" />+
-        {proyectosPublicos.length} proyectos web y {instalablesPublicos.length} apps de escritorio
-        en producción.
+        <Icon name="ph:check-circle" class="size-4 shrink-0 text-acento" />
+        <span>
+          +{proyectosPublicos.length} proyectos web y {instalablesPublicos.length} apps de
+          escritorio en producción.
+        </span>
       </p>
     </div>
 

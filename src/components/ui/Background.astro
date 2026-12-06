@@ -121,11 +121,26 @@
       };
 
       startCanvas = () => {
+        if (reduceMotion.matches) {
+          focus.x = pointer.x > -1000 ? pointer.x : width / 2;
+          focus.y = pointer.y > -1000 ? pointer.y : height / 2;
+          draw();
+          return;
+        }
+
         if (!active) {
           active = true;
           requestAnimationFrame(loop);
         }
       };
+
+      reduceMotion.addEventListener("change", () => {
+        if (reduceMotion.matches) {
+          focus.x = target.x;
+          focus.y = target.y;
+          draw();
+        }
+      });
 
       window.addEventListener(
         "pointermove",

@@ -27,10 +27,14 @@ import data from "../../data/cv";
 
         <div
           class="grid min-w-0 grid-cols-2 gap-0.5 overflow-hidden rounded-2xl border border-borde bg-borde sm:grid-cols-4"
+          role="list"
           aria-label="Tecnologías con las que trabajo"
         >
           {data.lenguajes.map((lenguaje) => (
-            <div class="group flex flex-col items-center gap-1 bg-fondo p-3 transition-colors duration-300 ease-fluid hover:bg-superficie sm:p-4">
+            <div
+              role="listitem"
+              class="group flex flex-col items-center gap-1 bg-fondo p-3 transition-colors duration-300 ease-fluid hover:bg-superficie sm:p-4"
+            >
               <img
                 src={`/Images/stacks/${lenguaje.icon}.svg`}
                 alt={`Logo de ${lenguaje.nombre}`}
@@ -50,6 +54,7 @@ import data from "../../data/cv";
             href="https://github.com/marcoszinga94"
             target="_blank"
             rel="noopener noreferrer"
+            role="listitem"
             aria-label="Ver mis repositorios en GitHub"
             class="group flex flex-col items-center gap-1 bg-fondo p-3 transition-colors duration-300 ease-fluid hover:bg-superficie sm:p-4"
           >
