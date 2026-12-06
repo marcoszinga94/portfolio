@@ -1,0 +1,33 @@
+---
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  message?: string;
+  label?: string;
+}
+
+const {
+  title,
+  description,
+  eyebrow = "Siguiente paso",
+  message = "Hola Marcos, quiero avanzar con mi proyecto.",
+  label = "Pedir presupuesto",
+} = Astro.props;
+---
+
+<section class="relative" data-reveal>
+  <div class="flex flex-col gap-6 rounded-2xl border border-acento/30 bg-acento/5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+    <div class="min-w-0">
+      <p class="text-xs font-semibold tracking-widest text-acento uppercase">{eyebrow}</p>
+      <p class="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{title}</p>
+      {description && (
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-claro/60">{description}</p>
+      )}
+    </div>
+
+    <WhatsAppButton message={message} label={label} className="shrink-0" />
+  </div>
+</section>

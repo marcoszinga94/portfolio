@@ -3,11 +3,8 @@ import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import CallToActionButtons from "../ui/CallToActionButtons.astro";
 import LocationText from "../ui/LocationText.astro";
-import Marquee from "../ui/Marquee.astro";
-import data, { proyectosPublicos, instalablesPublicos } from "../../data/cv";
+import { proyectosPublicos, instalablesPublicos } from "../../data/cv";
 import selfie from "../../assets/selfie.webp";
-
-const stack = data.lenguajes.map((lenguaje) => lenguaje.nombre);
 ---
 
 <section id="inicio" class="relative scroll-mt-28">
@@ -64,9 +61,5 @@ const stack = data.lenguajes.map((lenguaje) => lenguaje.nombre);
         class="relative aspect-[4/5] w-full rounded-2xl border border-borde object-cover brightness-[0.95] saturate-[0.85]"
       />
     </div>
-  </div>
-
-  <div class="mt-16" data-reveal>
-    <Marquee items={stack} />
   </div>
 </section>

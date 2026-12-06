@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../components/section/Hero.astro";
 import TaglineReveal from "../components/section/TaglineReveal.astro";
 import Services from "../components/section/Services.astro";
-import About from "../components/section/About.astro";
 import Projects from "../components/section/Projects.astro";
 import Installables from "../components/section/Installables.astro";
 import Proof from "../components/section/Proof.astro";
@@ -11,6 +10,7 @@ import Process from "../components/section/Process.astro";
 import Faq from "../components/section/FAQ.astro";
 import Experience from "../components/section/Experience.astro";
 import Contact from "../components/section/Contact.astro";
+import CtaStrip from "../components/ui/CtaStrip.astro";
 
 export const prerender = true;
 ---
@@ -22,12 +22,39 @@ export const prerender = true;
   <Hero />
   <TaglineReveal text="Tu próxima web debería traerte clientes, incluso cuando no estás mirando." />
   <Services />
-  <About />
+  <CtaStrip
+    eyebrow="Elegí tu solución"
+    title="¿No sabés qué te conviene?"
+    description="Contame qué necesita tu negocio y te propongo el camino más directo."
+    message="Hola Marcos, no sé qué solución me conviene. ¿Me ayudás a elegir?"
+    label="Ayudame a elegir"
+  />
   <Projects />
   <Installables />
+  <CtaStrip
+    eyebrow="¿Tenés una idea?"
+    title="¿Necesitás una app o un sistema a medida?"
+    description="También desarrollo aplicaciones de escritorio y herramientas internas."
+    message="Hola Marcos, necesito una app o un sistema a medida."
+    label="Contame tu idea"
+  />
   <Proof />
+  <CtaStrip
+    eyebrow="Resultados reales"
+    title="¿Querés resultados así para tu negocio?"
+    description="La primera consulta es sin costo. Vemos tu caso y te paso una propuesta clara."
+    message="Hola Marcos, vi los resultados y quiero algo similar para mi negocio."
+    label="Quiero resultados así"
+  />
   <Process />
   <Faq />
+  <CtaStrip
+    eyebrow="Última duda"
+    title="¿Te quedó otra pregunta?"
+    description="Escribime y te respondo en menos de 24 horas."
+    message="Hola Marcos, me quedó una duda sobre mi proyecto."
+    label="Hacer una consulta"
+  />
   <Experience />
   <Contact />
 </Layout>
