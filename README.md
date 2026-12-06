@@ -17,7 +17,7 @@
 - **Apps instalables:** sección con instaladores de escritorio publicados en GitHub Releases.
 - **Stack real:** los lenguajes salen del desglose de los repositorios públicos de GitHub.
 - **SEO técnico:** título y descripción por página, canonical, Open Graph, JSON-LD (WebSite, ProfessionalService, Person), sitemap y `robots.txt`.
-- **Landings locales:** `/desarrollo-web-cordoba/` y `/desarrollo-web-la-carlota/`, con FAQPage y BreadcrumbList.
+- **Landings locales:** `/desarrollo-web-argentina/`, `/desarrollo-web-cordoba/` y `/desarrollo-web-la-carlota/`, con FAQPage y BreadcrumbList.
 - **Contacto directo:** CTA a WhatsApp, correo y descarga del CV en PDF.
 - **Accesibilidad:** skip link, `aria-current` en la navegación, foco visible y soporte de `prefers-reduced-motion`.
 - **Movimiento:** reveals de entrada con `IntersectionObserver` sobre atributos `data-reveal`.

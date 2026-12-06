@@ -1,0 +1,341 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+import data, { proyectosPublicos } from "../data/cv";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import Card from "../components/ui/card.astro";
+import WhatsAppButton from "../components/ui/WhatsAppButton.astro";
+
+export const prerender = true;
+
+const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
+const pageUrl = `${site}/desarrollo-web-argentina/`;
+
+const faqs = [
+  {
+    pregunta: "¿Trabajás con clientes de todo el país?",
+    respuesta:
+      "Sí. Trabajo de forma remota con empresas, profesionales y emprendedores de toda Argentina. Las reuniones son por videollamada y la comunicación diaria por WhatsApp.",
+  },
+  {
+    pregunta: "¿Cómo es el proceso si no estoy en Córdoba?",
+    respuesta:
+      "Es el mismo que con un cliente local: consulta inicial, propuesta con alcance y plazos, desarrollo con avances periódicos y entrega. Coordinamos horarios y comparto cada etapa por videollamada o mensaje.",
+  },
+  {
+    pregunta: "¿Qué tipos de proyectos hacés?",
+    respuesta:
+      "Webs institucionales, landing pages, tiendas online, sistemas de gestión, plataformas de turnos, aplicaciones de escritorio y automatizaciones. La solución se adapta al negocio, no al revés.",
+  },
+  {
+    pregunta: "¿Cuánto tarda un proyecto?",
+    respuesta:
+      "Una web institucional suele estar lista en 2 a 3 semanas. Un sistema con panel y usuarios toma entre 4 y 8 semanas, según el alcance. Los plazos quedan fijados en la propuesta antes de empezar.",
+  },
+  {
+    pregunta: "¿Puedo contratarte si estoy en Buenos Aires, Rosario o Mendoza?",
+    respuesta:
+      "Sí. La ubicación no es un límite: trabajo con clientes de todo el país de forma remota. Solo necesitás conexión para las videollamadas y un canal para compartir contenidos y accesos.",
+  },
+  {
+    pregunta: "¿Qué pasa después de la entrega?",
+    respuesta:
+      "Incluyo una capacitación para que puedas usar el sitio o sistema y un período de acompañamiento. Si querés, podés sumar un plan de mantenimiento mensual con actualizaciones y soporte.",
+  },
+];
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.pregunta,
+    acceptedAnswer: { "@type": "Answer", text: item.respuesta },
+  })),
+});
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: `${site}/` },
+    { "@type": "ListItem", position: 2, name: "Desarrollo web en Argentina", item: pageUrl },
+  ],
+});
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Desarrollo web en Argentina",
+  serviceType: [
+    "Desarrollo web",
+    "Diseño web",
+    "Software a medida",
+    "Aplicaciones de escritorio",
+    "Mantenimiento web",
+  ],
+  provider: { "@id": `${site}/#organizacion` },
+  areaServed: { "@type": "Country", name: "Argentina" },
+  url: pageUrl,
+});
+
+const destacados = proyectosPublicos.slice(0, 3);
+---
+
+<Layout
+  title="Desarrollo web en Argentina | Webs y sistemas a medida"
+  description="Desarrollo web y software a medida para negocios de toda Argentina. Webs rápidas, optimizadas y pensadas para vender. Presupuesto sin costo."
+>
+  <section class="relative scroll-mt-28">
+    <div class="flex flex-col items-start gap-8" data-reveal>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
+          <span class="size-1.5 rounded-full bg-acento"></span>
+          Argentina · Trabajo remoto
+        </span>
+        <span class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
+          Desarrollo web y software
+        </span>
+      </div>
+
+      <h1 class="max-w-[680px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl leading-none font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
+        Desarrollo web y software a medida en Argentina
+      </h1>
+
+      <div class="max-w-[680px] space-y-4 text-lg leading-relaxed text-claro/70">
+        <p>
+          Trabajo con empresas, profesionales y emprendedores de todo el país. Desde La Carlota,
+          Córdoba, desarrollo webs y sistemas a medida para negocios de Córdoba, Buenos Aires,
+          Rosario, Mendoza y cualquier punto de Argentina.
+        </p>
+        <p>
+          Todo el proceso es remoto: videollamadas, avances por etapas y comunicación directa por
+          WhatsApp. No necesitás estar cerca para tener una web o un sistema que funcione.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <WhatsAppButton
+          message="Hola Marcos, estoy en Argentina y quiero un presupuesto para mi proyecto."
+          label="Pedir presupuesto"
+        />
+
+        <a
+          href="/#proyectos"
+          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+        >
+          Ver proyectos
+          <Icon
+            name="ph:arrow-right"
+            class="size-4 transition-transform duration-300 ease-fluid group-hover:translate-x-1"
+          />
+        </a>
+      </div>
+
+      <p class="text-sm text-claro/50">
+        También tengo páginas para
+        <a
+          href="/desarrollo-web-cordoba/"
+          class="font-semibold text-claro/70 underline-offset-4 transition-colors duration-300 ease-fluid hover:text-acento"
+        >
+          Córdoba
+        </a>
+        y
+        <a
+          href="/desarrollo-web-la-carlota/"
+          class="font-semibold text-claro/70 underline-offset-4 transition-colors duration-300 ease-fluid hover:text-acento"
+        >
+          La Carlota
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <section id="servicios" class="relative scroll-mt-28">
+    <SectionHeading
+      index="01"
+      eyebrow="Servicios"
+      title="Qué puedo hacer por tu negocio en Argentina"
+      description="Soluciones digitales a medida para negocios de todo el país, desde la idea hasta el soporte continuo."
+    />
+
+    <div class="relative mt-12">
+      <div class="grid gap-6 md:grid-cols-3">
+        {data.servicios.map((servicio, index) => (
+          <article
+            data-reveal
+            data-reveal-delay={index * 100}
+            class="group relative flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie/60 p-6 transition-all duration-500 ease-fluid hover:-translate-y-1 hover:border-acento/40"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <span class="grid size-12 place-items-center rounded-xl border border-borde bg-elevada text-acento transition-colors duration-500 ease-fluid group-hover:border-acento/40 group-hover:bg-acento/10">
+                <Icon name={servicio.icono} class="size-6" />
+              </span>
+              <span class="text-xs font-semibold tracking-widest text-claro/30">0{index + 1}</span>
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold">{servicio.nombre}</h3>
+            <p class="mt-2 leading-relaxed text-claro/70">{servicio.descripcion}</p>
+
+            <ul class="mt-6 flex-1 space-y-3 border-t border-borde pt-6">
+              {servicio.caracteristicas.map((caracteristica) => (
+                <li class="flex items-start gap-3 text-sm text-claro/80">
+                  <Icon name="ph:check" class="mt-0.5 size-4 shrink-0 text-acento" />
+                  {caracteristica}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" class="relative scroll-mt-28">
+    <SectionHeading
+      index="02"
+      eyebrow="Proyectos"
+      title="Trabajos reales en producción"
+      description="Una selección de webs y sistemas para negocios de distintos rubros."
+    />
+
+    <div class="mt-12 grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {destacados.map((proyecto, index) => (
+        <div data-reveal data-reveal-delay={index * 100} class="min-w-0">
+          <Card proyecto={proyecto} />
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10" data-reveal>
+      <a
+        href="/#proyectos"
+        class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+      >
+        Ver todos los proyectos
+        <Icon
+          name="ph:arrow-right"
+          class="size-4 transition-transform duration-300 ease-fluid group-hover:translate-x-1"
+        />
+      </a>
+    </div>
+  </section>
+
+  <section id="proceso" class="relative scroll-mt-28">
+    <SectionHeading
+      index="03"
+      eyebrow="Proceso"
+      title="Cómo trabajo a distancia"
+      description="Un proceso simple, con avances visibles y comunicación directa."
+    />
+
+    <div class="relative mt-12">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {data.proceso.map((step, index) => {
+          const numero = String(step.paso).padStart(2, "0");
+          return (
+            <article
+              data-reveal
+              data-reveal-delay={index * 100}
+              class="group relative overflow-hidden rounded-2xl border border-borde bg-superficie/60 p-6 transition-colors duration-500 ease-fluid hover:border-acento/40"
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -top-6 right-2 text-7xl font-bold tracking-tight text-claro/[0.04] transition-colors duration-500 ease-fluid group-hover:text-acento/10"
+              >
+                {numero}
+              </span>
+
+              <span class="relative inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-acento uppercase">
+                <span class="size-1.5 rounded-full bg-acento"></span>
+                Paso {numero}
+              </span>
+
+              <h3 class="relative mt-8 text-lg font-bold sm:min-h-14">{step.titulo}</h3>
+              <p class="relative mt-2 text-sm leading-relaxed text-claro/70">{step.descripcion}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="relative scroll-mt-28">
+    <SectionHeading
+      index="04"
+      eyebrow="Preguntas"
+      title="Preguntas frecuentes"
+      description="Lo que suelen consultarme los negocios de todo el país."
+    />
+
+    <div class="relative mt-12">
+      <div class="border-t border-borde">
+        {faqs.map((item, index) => (
+          <details class="group border-b border-borde" data-reveal>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition-colors duration-300 ease-fluid hover:text-acento">
+              <span class="flex items-baseline gap-4">
+                <span class="text-xs font-semibold tracking-widest text-acento">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="text-base font-semibold sm:text-lg">{item.pregunta}</span>
+              </span>
+
+              <Icon
+                name="ph:plus"
+                class="size-5 shrink-0 text-claro/40 transition-transform duration-300 ease-fluid group-open:rotate-45 group-open:text-acento"
+              />
+            </summary>
+
+            <p class="max-w-2xl pr-8 pb-6 pl-8 text-base leading-relaxed text-claro/70">
+              {item.respuesta}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="relative">
+    <div
+      class="rounded-3xl border border-borde bg-superficie px-6 py-16 text-center sm:px-12"
+      data-reveal
+    >
+      <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
+        <span>05</span>
+        <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
+        <span>Contacto</span>
+      </p>
+
+      <h2 class="mx-auto mt-6 max-w-[680px] text-4xl font-bold tracking-tight sm:text-5xl">
+        Contame tu idea y te respondo en menos de 24 horas
+      </h2>
+
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-claro/70">
+        Sin costo y sin compromiso. Trabajo con negocios de toda Argentina, de forma remota.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+        <WhatsAppButton
+          message="Hola Marcos, estoy en Argentina y quiero pedirte un presupuesto."
+          label="Hablar por WhatsApp"
+        />
+
+        <a
+          href="/"
+          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+        >
+          <Icon
+            name="ph:arrow-left"
+            class="size-4 transition-transform duration-300 ease-fluid group-hover:-translate-x-1"
+          />
+          Volver al inicio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={faqSchema} />
+  <script type="application/ld+json" set:html={breadcrumbSchema} />
+  <script type="application/ld+json" set:html={serviceSchema} />
+</Layout>
