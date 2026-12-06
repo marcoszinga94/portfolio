@@ -48,7 +48,7 @@ const data: PortfolioData = {
       fecha: "2021 - Actualidad",
       titulo: "Desarrollador Full Stack Freelance",
       descripcion:
-        "Diseño y desarrollo webs, sistemas y apps a medida para negocios y profesionales. 7 proyectos web y 3 apps de escritorio publicados para clínicas, gimnasios, agro y educación.",
+        "Diseño y desarrollo webs, sistemas y apps a medida para negocios y profesionales. 6 proyectos web y 3 apps de escritorio publicados para clínicas, gimnasios, agro y educación.",
     },
     {
       fecha: "2025 - 2028",
@@ -109,17 +109,6 @@ const data: PortfolioData = {
       imagen: "elsocorro",
       enlace: "https://elsocorrosrl.com",
       tecnologias: ["Astro", "TailwindCSS"],
-    },
-    {
-      nombre: "EduGestionAR",
-      descripcion:
-        "Ordena alumnos, cursos, asistencia y comunicación en una plataforma de gestión escolar.",
-      descripcionLarga:
-        "Sitio de producto de EduGestionAR, el sistema de gestión escolar desarrollado por DigitalMente. Presenta los módulos de alumnos, cursos, asistencia, calificaciones y comunicación, con capturas reales, documentación, requisitos y una demo descargable. La web está pensada para que una institución entienda el alcance del sistema y pueda evaluarlo sin fricción.",
-      imagen: "edugestionar",
-      enlace: "https://digitalmente-edugestionar.vercel.app",
-      tecnologias: ["Astro", "React", "TailwindCSS", "TypeScript"],
-      publico: true,
     },
     {
       nombre: "Nivel Superior El Nacional",
@@ -244,7 +233,7 @@ const data: PortfolioData = {
     },
   ],
   metricas: [
-    { valor: "7", etiqueta: "Proyectos web en producción" },
+    { valor: "6", etiqueta: "Proyectos web en producción" },
     { valor: "24 h", etiqueta: "Respuesta a tu consulta" },
     { valor: "2 a 8", etiqueta: "Semanas según el proyecto" },
   ],
