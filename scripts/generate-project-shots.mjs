@@ -214,7 +214,12 @@ try {
   ws.close();
 } finally {
   chrome.kill("SIGKILL");
-  rmSync(profileDir, { recursive: true, force: true });
+  await sleep(500);
+  try {
+    rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch (error) {
+    console.warn(`No se pudo limpiar el perfil temporal: ${error.message}`);
+  }
 }
 
 console.log(`\n${ok} actualizada(s), ${failed} con error.`);
