@@ -14,8 +14,6 @@ export interface Proyecto {
   caracteristicas?: string[];
   /** Puntos a favor del proyecto. */
   ventajas?: string[];
-  /** Limitaciones o cosas a tener en cuenta. */
-  consideraciones?: string[];
   /** A quién le sirve el proyecto. */
   idealPara?: string;
   imagen: string;

@@ -88,11 +88,6 @@ const data: PortfolioData = {
         "El paciente puede consultar sus estudios sin pedir turno.",
         "Ahorra tiempo en la atención diaria y facilita el seguimiento.",
       ],
-      consideraciones: [
-        "Requiere cargar la información inicial de pacientes y profesionales.",
-        "Necesita conexión a internet y un plan de suscripción.",
-        "Pasar las historias en papel al sistema lleva tiempo y organización.",
-      ],
       idealPara:
         "Consultorios, clínicas y centros de salud que quieren ordenar la historia clínica y la agenda.",
       imagen: "kura",
@@ -116,11 +111,6 @@ const data: PortfolioData = {
         "Ordena la operación diaria y evita planillas sueltas.",
         "Cada socio ve su rutina y su avance desde el celular.",
         "Facilita el cobro y la comunicación con los socios.",
-      ],
-      consideraciones: [
-        "Hay que configurar planes, rutinas y horarios al empezar.",
-        "La carga inicial de socios lleva tiempo.",
-        "Funciona con conexión a internet.",
       ],
       idealPara:
         "Gimnasios, centros de entrenamiento y espacios deportivos que necesitan ordenar socios, rutinas y cobros.",
@@ -146,11 +136,6 @@ const data: PortfolioData = {
         "Menos ausencias gracias a los recordatorios.",
         "Da una imagen más profesional y ordenada.",
       ],
-      consideraciones: [
-        "Requiere configurar servicios, horarios y profesionales.",
-        "Los clientes tienen que usar el sistema online.",
-        "Tiene un costo mensual según el plan.",
-      ],
       idealPara: "Consultorios, profesionales y negocios de servicios que trabajan con turnos.",
       imagen: "turnomaster",
       enlace: "https://www.turnomaster.com.ar/",
@@ -173,11 +158,6 @@ const data: PortfolioData = {
         "Muestra la empresa de forma profesional y clara.",
         "Los clientes encuentran la información sin llamar.",
         "Es fácil de actualizar y está pensada para aparecer en Google.",
-      ],
-      consideraciones: [
-        "No es una tienda online: no se compra desde la web.",
-        "Necesita fotos y textos actualizados para lucirse.",
-        "Requiere mantenimiento si cambian productos o novedades.",
       ],
       idealPara:
         "Empresas agrícolas, ganaderas, industriales o familiares que necesitan mostrar lo que hacen.",
@@ -203,11 +183,6 @@ const data: PortfolioData = {
         "Ayuda a difundir carreras, talleres y proyectos.",
         "Los juegos hacen la propuesta más atractiva para los estudiantes.",
       ],
-      consideraciones: [
-        "El contenido institucional necesita actualizarse cada año.",
-        "Los juegos pueden tardar unos segundos en cargar.",
-        "Requiere coordinación con el equipo de la institución.",
-      ],
       idealPara:
         "Escuelas, institutos y universidades que quieren mostrar su oferta y sus proyectos.",
       imagen: "nivelsuperior",
@@ -232,11 +207,6 @@ const data: PortfolioData = {
         "Datos claros y actualizados sin buscar en varias páginas.",
         "Es gratis y se puede usar desde el celular.",
         "Ayuda a entender la coyuntura sin ser economista.",
-      ],
-      consideraciones: [
-        "Depende de APIs públicas: si una falla, puede demorar.",
-        "No es asesoramiento financiero ni una recomendación de inversión.",
-        "Los datos pueden tener unos minutos de diferencia.",
       ],
       idealPara:
         "Personas, estudiantes y periodistas que quieren seguir los indicadores económicos de Argentina.",
