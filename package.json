@@ -2,11 +2,14 @@
   "name": "the-portfolio",
   "type": "module",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview",
+    "preview": "node scripts/preview.mjs",
     "astro": "astro",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -16,11 +19,11 @@
     "generate-google-images": "node scripts/generate-google-images.mjs",
     "generate-instagram": "node scripts/generate-instagram-assets.mjs",
     "generate-carousels": "node scripts/generate-instagram-carousels.mjs",
-    "generate-reels": "node scripts/generate-instagram-reels.mjs"
+    "generate-reels": "node scripts/generate-instagram-reels.mjs",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
-    "@astrojs/node": "^11.1.14",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/ts-plugin": "^1.10.7",
     "@astrojs/vercel": "^11.0.3",
@@ -49,7 +52,6 @@
     "typescript-eslint": "^8.64.0"
   },
   "allowScripts": {
-    "esbuild@0.28.1": true,
-    "sharp@0.34.5": true
+    "sharp@0.35.5": true
   }
 }
