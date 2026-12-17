@@ -211,7 +211,7 @@ const data: PortfolioData = {
       idealPara:
         "Personas, estudiantes y periodistas que quieren seguir los indicadores económicos de Argentina.",
       imagen: "argentista",
-      enlace: "https://argentista.vercel.app",
+      enlace: "https://argentista.website",
       tecnologias: ["Astro", "React", "TailwindCSS"],
     },
   ],
