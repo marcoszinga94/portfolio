@@ -6,12 +6,13 @@ import path from "node:path";
 /**
  * Genera las capturas de los proyectos a partir de su `enlace` en src/data/cv.ts.
  *
- * Usa Chromium headless (del sistema) vía CDP, sin dependencias externas, y guarda
- * cada captura como WebP en public/Images/paginas/<imagen>.webp.
+ * Usa Chromium headless (del sistema) vía CDP, sin dependencias externas, y guarda:
+ * - Portada 1200x675 en public/Images/paginas/<imagen>.webp (tarjetas).
+ * - Galería de escritorio y móvil en public/Images/paginas/<slug>/.
  *
  * Uso:
  *   npm run generate-shots            # todos los proyectos
- *   node scripts/generate-project-shots.mjs --only=elsocorro
+ *   node scripts/generate-project-shots.mjs --only=kura
  *   CHROME_PATH=/usr/bin/chromium npm run generate-shots
  */
 
@@ -19,13 +20,29 @@ const dataModule = await import("../src/data/cv.ts");
 const proyectosPublicos = dataModule.proyectosPublicos;
 
 const OUT_DIR = path.resolve(process.cwd(), "public/Images/paginas");
-const VIEWPORT = { width: 1200, height: 675 };
+const DESKTOP_VIEWPORT = { width: 1200, height: 675 };
+const MOBILE_VIEWPORT = { width: 390, height: 844 };
 const SETTLE_MS = Number(process.env.SHOT_SETTLE_MS || 2200);
 const LOAD_TIMEOUT_MS = 30000;
 const DEBUG_PORT = Number(process.env.CHROME_PORT || 9333);
-const UA =
+const DESKTOP_UA =
   process.env.SHOT_UA ||
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36";
+const MOBILE_UA =
+  process.env.SHOT_MOBILE_UA ||
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Mobile Safari/537.36";
+
+const DEFAULT_FRACTIONS = {
+  desktop: [0.42, 0.75],
+  mobile: [0, 0.4, 0.72],
+};
+
+// Posiciones de scroll afinadas por proyecto para que cada captura caiga en una sección útil.
+const CAPTURE_PROFILES = {
+  turnomaster: { desktop: [0.283, 0.782], mobile: [0, 0.4, 0.72] },
+  espartagym: { desktop: [0.26, 0.54], mobile: [0, 0.46, 0.77] },
+  "el-socorro": { desktop: [0.42, 0.67], mobile: [0, 0.4, 0.72] },
+};
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 const only = onlyArg ? onlyArg.split("=")[1] : null;
@@ -39,7 +56,7 @@ async function isReachable(url) {
     const response = await fetch(url, {
       method: "GET",
       redirect: "follow",
-      headers: { "user-agent": UA },
+      headers: { "user-agent": DESKTOP_UA },
       signal: AbortSignal.timeout(15000),
     });
 
@@ -161,10 +178,7 @@ const chrome = spawn(
   { stdio: ["ignore", "ignore", "ignore"] },
 );
 
-let ok = 0;
-let failed = 0;
-
-try {
+const cdp = await (async () => {
   await waitForBrowser();
   const wsUrl = await getPageTarget();
   const ws = new WebSocket(wsUrl);
@@ -172,46 +186,146 @@ try {
     ws.addEventListener("open", resolve);
     ws.addEventListener("error", reject);
   });
+  const client = new CDP(ws);
+  await client.send("Page.enable");
+  return client;
+})();
 
-  const cdp = new CDP(ws);
-  await cdp.send("Page.enable");
+async function setViewport(viewport, mobile, userAgent) {
   await cdp.send("Emulation.setDeviceMetricsOverride", {
-    ...VIEWPORT,
+    ...viewport,
     deviceScaleFactor: 1,
-    mobile: false,
+    mobile,
   });
-  await cdp.send("Emulation.setUserAgentOverride", { userAgent: UA });
+  await cdp.send("Emulation.setUserAgentOverride", { userAgent });
+}
 
-  console.log(`→ Generando ${proyectos.length} captura(s) con ${path.basename(chromePath)}\n`);
+async function navigate(url) {
+  const loaded = cdp.once("Page.loadEventFired");
+  await cdp.send("Page.navigate", { url });
+  await loaded.catch(() => {});
+  await sleep(SETTLE_MS);
+  await cdp
+    .send("Runtime.evaluate", {
+      expression:
+        "document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true",
+      awaitPromise: true,
+    })
+    .catch(() => {});
+}
+
+async function scrollToFraction(fraction) {
+  await cdp
+    .send("Runtime.evaluate", {
+      expression: `(async () => {
+        // Algunos sitios usan un contenedor interno con scroll propio en vez de la ventana.
+        let scroller = null;
+        const docMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (docMax > 20) {
+          scroller = { kind: "window", max: docMax };
+        } else {
+          let best = null;
+          let bestMax = 0;
+          for (const el of document.querySelectorAll("*")) {
+            if (el.scrollHeight > el.clientHeight + 20) {
+              const overflowY = getComputedStyle(el).overflowY;
+              if (overflowY === "auto" || overflowY === "scroll") {
+                const max = el.scrollHeight - el.clientHeight;
+                if (max > bestMax) {
+                  best = el;
+                  bestMax = max;
+                }
+              }
+            }
+          }
+          if (best) scroller = { kind: "element", el: best, max: bestMax };
+        }
+        if (!scroller) return;
+
+        const target = Math.round(scroller.max * ${fraction});
+        const start = scroller.kind === "window" ? window.scrollY : scroller.el.scrollTop;
+        const steps = 6;
+        for (let i = 1; i <= steps; i++) {
+          const y = Math.round(start + (target - start) * (i / steps));
+          if (scroller.kind === "window") {
+            window.scrollTo(0, y);
+          } else {
+            scroller.el.scrollTo({ top: y, behavior: "instant" });
+          }
+          await new Promise((resolve) => setTimeout(resolve, 120));
+        }
+        if (scroller.kind === "window") {
+          window.scrollTo(0, target);
+        } else {
+          scroller.el.scrollTo({ top: target, behavior: "instant" });
+        }
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      })()`,
+      awaitPromise: true,
+    })
+    .catch(() => {});
+  await sleep(900);
+}
+
+async function screenshot(outFile) {
+  const { data: base64 } = await cdp.send("Page.captureScreenshot", {
+    format: "webp",
+    quality: 78,
+  });
+  writeFileSync(outFile, Buffer.from(base64, "base64"));
+}
+
+let ok = 0;
+let failed = 0;
+
+try {
+  console.log(`→ Generando capturas con ${path.basename(chromePath)}\n`);
 
   for (const proyecto of proyectos) {
-    const outFile = path.join(OUT_DIR, `${proyecto.imagen}.webp`);
+    const galleryDir = path.join(OUT_DIR, proyecto.slug);
     process.stdout.write(`  • ${proyecto.nombre.padEnd(14)} ${proyecto.enlace} … `);
     try {
       if (!(await isReachable(proyecto.enlace))) {
         throw new Error("la URL no responde o devuelve un error");
       }
 
-      const loaded = cdp.once("Page.loadEventFired");
-      await cdp.send("Page.navigate", { url: proyecto.enlace });
-      await loaded.catch(() => {});
-      await sleep(SETTLE_MS);
-      await cdp.send("Runtime.evaluate", { expression: "window.scrollTo(0, 0)" }).catch(() => {});
+      mkdirSync(galleryDir, { recursive: true });
+      const fractions = CAPTURE_PROFILES[proyecto.slug] ?? DEFAULT_FRACTIONS;
+      const desktopFiles = fractions.desktop.map((fraction, index) => ({
+        fraction,
+        file: `escritorio-${index + 2}.webp`,
+      }));
+      const mobileFiles = fractions.mobile.map((fraction, index) => ({
+        fraction,
+        file: `movil-${index + 1}.webp`,
+      }));
 
-      const { data: base64 } = await cdp.send("Page.captureScreenshot", {
-        format: "webp",
-        quality: 78,
-      });
-      writeFileSync(outFile, Buffer.from(base64, "base64"));
+      await setViewport(DESKTOP_VIEWPORT, false, DESKTOP_UA);
+      await navigate(proyecto.enlace);
+      await scrollToFraction(0);
+      await sleep(400);
+      await screenshot(path.join(OUT_DIR, `${proyecto.imagen}.webp`));
+
+      for (const { fraction, file } of desktopFiles) {
+        await scrollToFraction(fraction);
+        await screenshot(path.join(galleryDir, file));
+      }
+
+      await setViewport(MOBILE_VIEWPORT, true, MOBILE_UA);
+      await navigate(proyecto.enlace);
+
+      for (const { fraction, file } of mobileFiles) {
+        await scrollToFraction(fraction);
+        await screenshot(path.join(galleryDir, file));
+      }
+
       ok++;
       console.log("ok");
     } catch (error) {
       failed++;
-      console.log(`falló (${error.message}) — se conserva la imagen actual`);
+      console.log(`falló (${error.message}) — se conservan las imágenes actuales`);
     }
   }
-
-  ws.close();
 } finally {
   chrome.kill("SIGKILL");
   await sleep(500);
@@ -222,5 +336,5 @@ try {
   }
 }
 
-console.log(`\n${ok} actualizada(s), ${failed} con error.`);
+console.log(`\n${ok} proyecto(s) capturado(s), ${failed} con error.`);
 if (failed > 0 && ok === 0) process.exit(1);

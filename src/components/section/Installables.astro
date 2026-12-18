@@ -24,11 +24,6 @@ const android = instalablesPublicos.filter((instalable) => esAndroid(instalable.
         </div>
       ))}
     </div>
-
-    <p class="mt-6 text-sm text-claro/50">
-      Cada app tiene su ficha con plataformas y enlace de descarga. Instaladores publicados en
-      GitHub Releases.
-    </p>
   </div>
 
   {android.length > 0 && (
@@ -46,7 +41,7 @@ const android = instalablesPublicos.filter((instalable) => esAndroid(instalable.
         </div>
       </div>
 
-      <div class="mt-8 grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-8 grid min-w-0 gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {android.map((instalable, index) => (
           <div data-reveal data-reveal-delay={index * 100} class="min-w-0">
             <InstallableCard instalable={instalable} />
@@ -64,7 +59,7 @@ const android = instalablesPublicos.filter((instalable) => esAndroid(instalable.
         >
           GitHub Releases
         </a>
-        . Cada ficha explica cómo instalar el APK y qué permisos pide la app.
+        .
       </p>
     </div>
   )}

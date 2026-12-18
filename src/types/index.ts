@@ -4,6 +4,18 @@ export interface TimelineItem {
   descripcion: string;
 }
 
+export interface CapturaProyecto {
+  src: string;
+  alt: string;
+  tipo: "escritorio" | "movil";
+}
+
+export interface CapturaGaleria {
+  src: string;
+  alt: string;
+  tipo: "escritorio" | "movil" | "completa";
+}
+
 export interface Proyecto {
   nombre: string;
   /** Slug de la página de caso: /proyectos/<slug>/ */
@@ -19,6 +31,8 @@ export interface Proyecto {
   imagen: string;
   enlace: string;
   tecnologias?: string[];
+  /** Capturas de escritorio y móvil para la galería de la ficha. */
+  capturas?: CapturaProyecto[];
   /** Si es false, el proyecto no se muestra en la landing. */
   publico?: boolean;
 }
@@ -60,8 +74,6 @@ export interface Instalable {
   /** Pasos específicos de la app después de instalarla. */
   primerosPasos?: string[];
   notas?: string[];
-  /** Repositorio o canal de releases de la app. */
-  repositorio?: string;
   /** URL de la página de la release en GitHub (se completa desde la API). */
   releaseUrl?: string;
   /** Fecha ISO de publicación de la release en GitHub. */

@@ -92,6 +92,38 @@ const data: PortfolioData = {
         "Consultorios, clínicas y centros de salud que quieren ordenar la historia clínica y la agenda.",
       imagen: "kura",
       enlace: "https://kuramedical.com.ar",
+      capturas: [
+        {
+          src: "/Images/paginas/kura.webp",
+          alt: "Portada de Kura Medical",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/kura-medical/escritorio-2.webp",
+          alt: "Panel de Kura Medical con agenda y pacientes",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/kura-medical/escritorio-3.webp",
+          alt: "Planes de Kura Medical",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/kura-medical/movil-1.webp",
+          alt: "Kura Medical en celular: inicio",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/kura-medical/movil-2.webp",
+          alt: "Kura Medical en celular: panel de gestión",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/kura-medical/movil-3.webp",
+          alt: "Kura Medical en celular: planes",
+          tipo: "movil",
+        },
+      ],
       tecnologias: ["React", "TailwindCSS", "TypeScript", "Supabase"],
     },
     {
@@ -116,6 +148,38 @@ const data: PortfolioData = {
         "Gimnasios, centros de entrenamiento y espacios deportivos que necesitan ordenar socios, rutinas y cobros.",
       imagen: "espartagym",
       enlace: "https://www.espartagym.com",
+      capturas: [
+        {
+          src: "/Images/paginas/espartagym.webp",
+          alt: "Portada de EspartaGym",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/espartagym/escritorio-2.webp",
+          alt: "Beneficios y acompañamiento de EspartaGym",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/espartagym/escritorio-3.webp",
+          alt: "Planes de entrenamiento de EspartaGym",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/espartagym/movil-1.webp",
+          alt: "EspartaGym en celular: inicio",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/espartagym/movil-2.webp",
+          alt: "EspartaGym en celular: planes",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/espartagym/movil-3.webp",
+          alt: "EspartaGym en celular: beneficios",
+          tipo: "movil",
+        },
+      ],
       tecnologias: ["Astro", "React", "TailwindCSS"],
     },
     {
@@ -139,6 +203,38 @@ const data: PortfolioData = {
       idealPara: "Consultorios, profesionales y negocios de servicios que trabajan con turnos.",
       imagen: "turnomaster",
       enlace: "https://www.turnomaster.com.ar/",
+      capturas: [
+        {
+          src: "/Images/paginas/turnomaster.webp",
+          alt: "Portada de TurnoMaster",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/turnomaster/escritorio-2.webp",
+          alt: "Funciones de TurnoMaster",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/turnomaster/escritorio-3.webp",
+          alt: "Preguntas frecuentes de TurnoMaster",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/turnomaster/movil-1.webp",
+          alt: "TurnoMaster en celular: inicio",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/turnomaster/movil-2.webp",
+          alt: "TurnoMaster en celular: funciones",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/turnomaster/movil-3.webp",
+          alt: "TurnoMaster en celular: precio",
+          tipo: "movil",
+        },
+      ],
       tecnologias: ["Astro", "React", "TailwindCSS"],
     },
     {
@@ -163,6 +259,38 @@ const data: PortfolioData = {
         "Empresas agrícolas, ganaderas, industriales o familiares que necesitan mostrar lo que hacen.",
       imagen: "elsocorro",
       enlace: "https://elsocorrosrl.com",
+      capturas: [
+        {
+          src: "/Images/paginas/elsocorro.webp",
+          alt: "Portada de El Socorro",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/el-socorro/escritorio-2.webp",
+          alt: "Servicios de El Socorro",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/el-socorro/escritorio-3.webp",
+          alt: "Producción agrícola de El Socorro",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/el-socorro/movil-1.webp",
+          alt: "El Socorro en celular: nosotros",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/el-socorro/movil-2.webp",
+          alt: "El Socorro en celular: equipos",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/el-socorro/movil-3.webp",
+          alt: "El Socorro en celular: productos",
+          tipo: "movil",
+        },
+      ],
       tecnologias: ["Astro", "TailwindCSS"],
     },
     {
@@ -187,6 +315,38 @@ const data: PortfolioData = {
         "Personas, estudiantes y periodistas que quieren seguir los indicadores económicos de Argentina.",
       imagen: "argentista",
       enlace: "https://argentista.website",
+      capturas: [
+        {
+          src: "/Images/paginas/argentista.webp",
+          alt: "Portada de Argentista",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/argentista/escritorio-2.webp",
+          alt: "Calculadoras de Argentista",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/argentista/escritorio-3.webp",
+          alt: "Conversor de moneda de Argentista",
+          tipo: "escritorio",
+        },
+        {
+          src: "/Images/paginas/argentista/movil-1.webp",
+          alt: "Argentista en celular: indicadores",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/argentista/movil-2.webp",
+          alt: "Argentista en celular: calculadora de inflación",
+          tipo: "movil",
+        },
+        {
+          src: "/Images/paginas/argentista/movil-3.webp",
+          alt: "Argentista en celular: conversor de moneda",
+          tipo: "movil",
+        },
+      ],
       tecnologias: ["Astro", "React", "TailwindCSS"],
     },
   ],
@@ -302,8 +462,6 @@ const data: PortfolioData = {
         "Elegí el instrumento o activá el modo cromático.",
         "Tocá una cuerda y ajustá hasta que la aguja quede en 0 cents.",
       ],
-      notas: ["Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store."],
-      repositorio: "https://github.com/marcoszinga94/apks-android",
       publico: true,
     },
     {
@@ -349,8 +507,6 @@ const data: PortfolioData = {
         "Usá la barra inferior para dibujar, agregar formas, texto o notas adhesivas.",
         "Exportá un ZIP desde el menú cuando quieras respaldar tus tableros.",
       ],
-      notas: ["Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store."],
-      repositorio: "https://github.com/marcoszinga94/apks-android",
       publico: true,
     },
     {
@@ -393,8 +549,6 @@ const data: PortfolioData = {
         "Completá los datos y revisá la vista previa.",
         "Tocá Guardar para bajar el PNG, Compartir para enviarlo o Copiar contenido.",
       ],
-      notas: ["Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store."],
-      repositorio: "https://github.com/marcoszinga94/apks-android",
       publico: true,
     },
     {
@@ -431,9 +585,7 @@ const data: PortfolioData = {
       notas: [
         "El APK no incluye modelos: tenés que agregar un archivo .gguf.",
         "Solo funciona en dispositivos con CPU arm64-v8a.",
-        "Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store.",
       ],
-      repositorio: "https://github.com/marcoszinga94/apks-android",
       publico: true,
     },
   ],

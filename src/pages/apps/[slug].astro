@@ -1,9 +1,10 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
+import Gallery from "../../components/ui/Gallery.astro";
 import InstallableCard from "../../components/ui/installableCard.astro";
 import WhatsAppButton from "../../components/ui/WhatsAppButton.astro";
-import type { Instalable } from "../../types";
+import type { CapturaGaleria, Instalable } from "../../types";
 import { instalablesPublicos } from "../../data/instalables";
 
 export const prerender = true;
@@ -40,6 +41,11 @@ const pasosInstalacion = [
   "Tocá Instalar. Si Play Protect muestra un aviso, elegí «Más detalles» y después «Instalar de todos modos».",
   "Abrí la app desde la pantalla de inicio y aceptá los permisos que correspondan.",
 ];
+const galeria: CapturaGaleria[] = (instalable.capturas ?? []).map((captura) => ({
+  src: captura.src,
+  alt: captura.alt,
+  tipo: captura.completa ? "completa" : "movil",
+}));
 
 const breadcrumbSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -276,26 +282,9 @@ const appSchema = JSON.stringify({
               ))}
             </ul>
           )}
-        </div>
 
-        <div
-          class="rounded-2xl border border-borde bg-superficie/60 p-6"
-          data-reveal
-          data-reveal-delay="200"
-        >
-          <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Descarga</p>
-          <div class="mt-3 flex flex-col items-start gap-2">
-            <a
-              href={instalable.enlace}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-release-download={instalable.slug}
-              class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
-            >
-              {esAndroid ? "Descargar APK en GitHub" : "Descargar instalador en GitHub"}
-              <Icon name="ph:arrow-up-right" class="size-4" />
-            </a>
-            {instalable.releaseUrl && (
+          {instalable.releaseUrl && (
+            <div class="mt-6 border-t border-borde pt-4">
               <a
                 href={instalable.releaseUrl}
                 target="_blank"
@@ -306,54 +295,24 @@ const appSchema = JSON.stringify({
                 Ver release en GitHub
                 <Icon name="ph:arrow-up-right" class="size-4" />
               </a>
-            )}
-            {instalable.repositorio && (
-              <a
-                href={instalable.repositorio}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
-              >
-                Ver canal de descargas
-                <Icon name="ph:arrow-up-right" class="size-4" />
-              </a>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </aside>
     </div>
   </section>
 
-  {instalable.capturas && instalable.capturas.length > 0 && (
-    <section class="relative">
+  {galeria.length > 0 && (
+    <section class="relative" aria-labelledby="capturas">
       <div class="border-t border-borde pt-8" data-reveal>
         <p class="text-xs font-semibold tracking-widest text-acento uppercase">Capturas</p>
-        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 id="capturas" class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
           Así se ve {instalable.nombre}
         </h2>
       </div>
 
-      <div class="mt-8 grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {instalable.capturas.map((captura, index) => (
-          <figure
-            class:list={[
-              "min-w-0 overflow-hidden rounded-2xl border border-borde bg-superficie/60",
-              captura.completa && "sm:col-span-2 lg:col-span-3",
-            ]}
-            data-reveal
-            data-reveal-delay={(index % 3) * 100}
-          >
-            <img
-              src={captura.src}
-              alt={captura.alt}
-              width={captura.completa ? 1000 : 540}
-              height={captura.completa ? 450 : 1200}
-              loading="lazy"
-              decoding="async"
-              class="h-auto w-full"
-            />
-          </figure>
-        ))}
+      <div class="mt-8" data-reveal data-reveal-delay="100">
+        <Gallery items={galeria} mobileLabel={`Capturas de ${instalable.nombre}`} />
       </div>
     </section>
   )}
@@ -372,10 +331,13 @@ const appSchema = JSON.stringify({
       </div>
 
       <div class="mt-8 grid min-w-0 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <ol class="space-y-4" data-reveal>
+        <ol
+          class="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie/60"
+          data-reveal
+        >
           {pasosInstalacion.map((paso, index) => (
-            <li class="flex items-start gap-4 rounded-2xl border border-borde bg-superficie/60 p-5">
-              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-acento/10 text-sm font-bold text-acento">
+            <li class="flex items-start gap-4 p-4 sm:p-5">
+              <span class="grid size-7 shrink-0 place-items-center rounded-full bg-acento/10 text-xs font-bold text-acento">
                 {index + 1}
               </span>
               <p class="text-sm leading-relaxed text-claro/70">{paso}</p>
@@ -404,25 +366,29 @@ const appSchema = JSON.stringify({
             </div>
           )}
 
-          {instalable.notas && instalable.notas.length > 0 && (
-            <div
-              class="rounded-2xl border border-acento/30 bg-acento/5 p-6"
-              data-reveal
-              data-reveal-delay="150"
-            >
-              <p class="text-xs font-semibold tracking-widest text-acento uppercase">
-                Tener en cuenta
-              </p>
-              <ul class="mt-4 space-y-3">
-                {instalable.notas.map((nota) => (
-                  <li class="flex items-start gap-3 text-sm leading-relaxed text-claro/70">
-                    <Icon name="ph:info" class="mt-0.5 size-4 shrink-0 text-acento" />
-                    {nota}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div
+            class="rounded-2xl border border-acento/30 bg-acento/5 p-6"
+            data-reveal
+            data-reveal-delay="150"
+          >
+            <p class="text-xs font-semibold tracking-widest text-acento uppercase">
+              Tener en cuenta
+            </p>
+            <ul class="mt-4 space-y-3">
+              <li class="flex items-start gap-3 text-sm leading-relaxed text-claro/70">
+                <Icon name="ph:info" class="mt-0.5 size-4 shrink-0 text-acento" />
+                El APK está firmado con clave de desarrollo y se distribuye fuera de Play Store.
+                Para actualizar a una versión futura puede ser necesario desinstalar la anterior si
+                cambia la firma.
+              </li>
+              {instalable.notas?.map((nota) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-claro/70">
+                  <Icon name="ph:info" class="mt-0.5 size-4 shrink-0 text-acento" />
+                  {nota}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -445,16 +411,6 @@ const appSchema = JSON.stringify({
           message={`Hola Marcos, vi ${instalable.nombre} y quiero una app a medida para mi negocio.`}
           label="Hablar por WhatsApp"
         />
-        <a
-          href="/#apps"
-          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
-        >
-          <Icon
-            name="ph:arrow-left"
-            class="size-4 transition-transform duration-300 ease-fluid group-hover:-translate-x-1"
-          />
-          Volver a apps
-        </a>
       </div>
     </div>
   </section>

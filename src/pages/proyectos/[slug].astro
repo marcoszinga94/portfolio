@@ -2,8 +2,9 @@
 import Layout from "../../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import Card from "../../components/ui/card.astro";
+import Gallery from "../../components/ui/Gallery.astro";
 import WhatsAppButton from "../../components/ui/WhatsAppButton.astro";
-import type { Proyecto } from "../../types";
+import type { CapturaGaleria, Proyecto } from "../../types";
 import { proyectosPublicos } from "../../data/cv";
 
 export const prerender = true;
@@ -24,6 +25,13 @@ const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/
 const pageUrl = `${site}/proyectos/${proyecto.slug}/`;
 const imageUrl = `${site}/Images/paginas/${proyecto.imagen}.webp`;
 const related = proyectosPublicos.filter((item) => item.slug !== proyecto.slug).slice(0, 3);
+const galeria: CapturaGaleria[] = proyecto.capturas ?? [
+  {
+    src: `/Images/paginas/${proyecto.imagen}.webp`,
+    alt: `Captura del proyecto ${proyecto.nombre}`,
+    tipo: "escritorio",
+  },
+];
 
 const breadcrumbSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -116,19 +124,22 @@ const workSchema = JSON.stringify({
         </a>
       </div>
     </div>
-
-    <div class="mt-10 overflow-hidden rounded-2xl border border-borde bg-superficie/60" data-reveal>
-      <img
-        src={`/Images/paginas/${proyecto.imagen}.webp`}
-        alt={`Captura del proyecto ${proyecto.nombre}`}
-        width={1200}
-        height={675}
-        loading="eager"
-        fetchpriority="high"
-        class="h-auto w-full"
-      />
-    </div>
   </section>
+
+  {galeria.length > 0 && (
+    <section class="relative" aria-labelledby="capturas">
+      <div class="border-t border-borde pt-8" data-reveal>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">Capturas</p>
+        <h2 id="capturas" class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+          Así se ve {proyecto.nombre}
+        </h2>
+      </div>
+
+      <div class="mt-8" data-reveal data-reveal-delay="100">
+        <Gallery items={galeria} mobileLabel={`Capturas móviles de ${proyecto.nombre}`} />
+      </div>
+    </section>
+  )}
 
   <section class="relative">
     <div class="grid min-w-0 gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
@@ -203,23 +214,6 @@ const workSchema = JSON.stringify({
             </ul>
           </details>
         )}
-
-        <div
-          class="rounded-2xl border border-borde bg-superficie/60 p-6"
-          data-reveal
-          data-reveal-delay="200"
-        >
-          <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Enlace</p>
-          <a
-            href={proyecto.enlace}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-3 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
-          >
-            Visitar el sitio
-            <Icon name="ph:arrow-up-right" class="size-4" />
-          </a>
-        </div>
       </aside>
     </div>
   </section>
@@ -241,16 +235,6 @@ const workSchema = JSON.stringify({
           message={`Hola Marcos, vi el caso de ${proyecto.nombre} y quiero algo similar para mi negocio.`}
           label="Hablar por WhatsApp"
         />
-        <a
-          href="/#proyectos"
-          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
-        >
-          <Icon
-            name="ph:arrow-left"
-            class="size-4 transition-transform duration-300 ease-fluid group-hover:-translate-x-1"
-          />
-          Volver a proyectos
-        </a>
       </div>
     </div>
   </section>

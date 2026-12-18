@@ -87,17 +87,17 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
   class="motion-menu pointer-events-none fixed inset-0 z-40 bg-black/80 opacity-0 backdrop-blur-3xl lg:hidden"
 >
   <nav
-    class="flex h-full flex-col items-center justify-center gap-2 px-8"
+    class="flex h-dvh flex-col items-center justify-center gap-2 overflow-y-auto px-8 py-20"
     aria-label="Principal móvil"
   >
-    <p class="mb-6 text-xs font-semibold tracking-widest text-acento uppercase">Menú</p>
+    <p class="mb-4 text-xs font-semibold tracking-widest text-acento uppercase sm:mb-6">Menú</p>
 
-    <ul class="flex flex-col items-center gap-3">
+    <ul class="flex flex-col items-center gap-2 sm:gap-3">
       {menuItems.map(({ name, url }, index) => (
         <li class="motion-menu-item opacity-0" style={`transition-delay:${index * 60}ms`}>
           <a
             href={url}
-            class="block rounded-full px-6 py-3 text-2xl font-semibold text-claro/80 transition-colors duration-300 ease-fluid hover:text-acento"
+            class="block rounded-full px-5 py-2.5 text-xl font-semibold text-claro/80 transition-colors duration-300 ease-fluid hover:text-acento sm:px-6 sm:py-3 sm:text-2xl"
           >
             {name}
           </a>
@@ -109,7 +109,7 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
       href={ctaUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="motion-menu-item mt-6 inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white opacity-0"
+      class="motion-menu-item mt-4 inline-flex items-center gap-2 rounded-full bg-acento px-5 py-2.5 text-sm font-semibold text-white opacity-0 sm:mt-6 sm:px-6 sm:py-3 sm:text-base"
       style={`transition-delay:${menuItems.length * 60}ms`}
     >
       Pedir presupuesto
