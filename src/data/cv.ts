@@ -166,31 +166,6 @@ const data: PortfolioData = {
       tecnologias: ["Astro", "TailwindCSS"],
     },
     {
-      nombre: "Nivel Superior El Nacional",
-      slug: "nivel-superior-el-nacional",
-      descripcion:
-        "Reúne carreras, inscripción, la muestra de astronomía y los videojuegos educativos en un solo sitio.",
-      descripcionLarga:
-        "Sitio institucional de la Escuela Superior El Nacional con las carreras, la inscripción y la difusión de un taller de introducción a la programación. Incluye la muestra «Astrónomos por un día», un catálogo de videojuegos educativos creados por estudiantes y su reproducción en el navegador con Pyodide y WebAssembly. El contenido se administra desde módulos de datos y la navegación conserva los enlaces históricos.",
-      caracteristicas: [
-        "Información de carreras, inscripción y contacto.",
-        "Página de la muestra «Astrónomos por un día».",
-        "Catálogo de videojuegos educativos creados por estudiantes.",
-        "Juegos que se pueden probar en el navegador.",
-      ],
-      ventajas: [
-        "Centraliza toda la información institucional en un solo lugar.",
-        "Ayuda a difundir carreras, talleres y proyectos.",
-        "Los juegos hacen la propuesta más atractiva para los estudiantes.",
-      ],
-      idealPara:
-        "Escuelas, institutos y universidades que quieren mostrar su oferta y sus proyectos.",
-      imagen: "nivelsuperior",
-      enlace: "https://nivelsuperiorelnacional.vercel.app",
-      tecnologias: ["Astro", "React", "TailwindCSS", "TypeScript"],
-      publico: true,
-    },
-    {
       nombre: "Argentista",
       slug: "argentista",
       descripcion:
