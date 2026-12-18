@@ -9,6 +9,10 @@ const urls = new Set([
     `${site}/proyectos/${proyecto.slug}`,
   ]),
   ...instalablesPublicos.map((instalable) => instalable.enlace),
+  ...instalablesPublicos.flatMap((instalable) => [
+    `${site}/apps/${instalable.slug}/`,
+    `${site}/apps/${instalable.slug}`,
+  ]),
   ...data.socialLinks.filter((link) => link.name !== "Email").map((link) => link.url),
   `${site}/`,
   `${site}/desarrollo-web-argentina/`,

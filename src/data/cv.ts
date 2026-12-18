@@ -250,6 +250,181 @@ const data: PortfolioData = {
       tecnologias: ["Rust", "Python"],
       publico: true,
     },
+    {
+      nombre: "Afinador",
+      slug: "afinador",
+      descripcion:
+        "Afinador cromático por micrófono para guitarra, ukelele, bajo, violín y otros instrumentos.",
+      descripcionLarga:
+        "Usa el micrófono del teléfono para detectar la nota que estás tocando y muestra cuántos cents te separás de la afinación. Incluye modos por instrumento, modo cromático, metrónomo y herramientas de referencia, y funciona sin conexión.",
+      caracteristicas: [
+        "Aguja de afinación con nota detectada y desvío en cents.",
+        "Modos para guitarra, ukelele, bajo, violín, viola, cello y mandolina.",
+        "Modo cromático con referencia de La configurable (440 Hz por defecto).",
+        "Filtro de ruido adaptativo para lecturas estables.",
+        "Metrónomo y herramientas de referencia incluidos.",
+        "Funciona sin conexión.",
+      ],
+      imagen: "afinador",
+      enlace:
+        "https://github.com/marcoszinga94/apks-android/releases/download/afinador-v1.0/Afinador-1.0.apk",
+      version: "v1.0",
+      plataformas: ["Android"],
+      peso: "6,1 MB",
+      paquete: "com.mz.tuner",
+      minAndroid: "Android 8.0 o superior",
+      arquitectura: "Universal",
+      permisos: ["Micrófono"],
+      capturas: [
+        {
+          src: "/Images/apps/afinador/afinador.webp",
+          alt: "Pantalla principal de Afinador con la aguja de afinación",
+        },
+        {
+          src: "/Images/apps/afinador/metronomo.webp",
+          alt: "Metrónomo de Afinador",
+        },
+        {
+          src: "/Images/apps/afinador/herramientas.webp",
+          alt: "Herramientas de referencia de Afinador",
+        },
+      ],
+      primerosPasos: [
+        "Al abrirla por primera vez, aceptá el permiso de micrófono.",
+        "Elegí el instrumento o activá el modo cromático.",
+        "Tocá una cuerda y ajustá hasta que la aguja quede en 0 cents.",
+      ],
+      notas: ["Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store."],
+      repositorio: "https://github.com/marcoszinga94/apks-android",
+      publico: true,
+    },
+    {
+      nombre: "Pizarra",
+      slug: "pizarra",
+      descripcion:
+        "Pizarra infinita offline para dibujar, anotar y organizar ideas con formas, conectores y notas.",
+      descripcionLarga:
+        "Lienzo infinito con zoom y paneo, pensado para pensar y dibujar sin conexión. Reúne lápiz, formas, conectores inteligentes, notas adhesivas, texto e imágenes, con varios tableros, plantillas y respaldo en ZIP.",
+      caracteristicas: [
+        "Lienzo infinito con paneo, zoom y fondos configurables.",
+        "Lápiz, borrador, lazo libre, formas, conectores y texto.",
+        "Notas adhesivas, imágenes con recorte y ajuste automático de texto.",
+        "Selección múltiple, agrupación, alineación y guías inteligentes.",
+        "Varios tableros con búsqueda, plantillas y miniaturas.",
+        "Respaldo y restauración de todos los tableros en un ZIP.",
+        "Funciona sin conexión.",
+      ],
+      imagen: "pizarra",
+      enlace:
+        "https://github.com/marcoszinga94/apks-android/releases/download/pizarra-v1.0/Pizarra-1.0.apk",
+      version: "v1.0",
+      plataformas: ["Android"],
+      peso: "6,5 MB",
+      paquete: "com.mz.pizarra",
+      minAndroid: "Android 8.0 o superior",
+      arquitectura: "Universal",
+      permisos: ["Almacenamiento e imágenes (opcional, al insertar contenido)"],
+      capturas: [
+        {
+          src: "/Images/apps/pizarra/pizarra.webp",
+          alt: "Lienzo de Pizarra con las herramientas de dibujo",
+        },
+        {
+          src: "/Images/apps/pizarra/pizarra-landscape.webp",
+          alt: "Pizarra en modo horizontal",
+          completa: true,
+        },
+      ],
+      primerosPasos: [
+        "Creá un tablero nuevo o elegí una plantilla para empezar.",
+        "Usá la barra inferior para dibujar, agregar formas, texto o notas adhesivas.",
+        "Exportá un ZIP desde el menú cuando quieras respaldar tus tableros.",
+      ],
+      notas: ["Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store."],
+      repositorio: "https://github.com/marcoszinga94/apks-android",
+      publico: true,
+    },
+    {
+      nombre: "QRLab",
+      slug: "qrlab",
+      descripcion:
+        "Generador de códigos QR offline para texto, URL, Wi-Fi, email, teléfono, SMS, contacto y ubicación.",
+      descripcionLarga:
+        "Elegís el tipo de contenido, completás los datos y ves la vista previa en tiempo real. Después podés guardar el PNG en la galería, compartirlo con otras apps o copiar el contenido, sin usar la cámara ni leer códigos existentes.",
+      caracteristicas: [
+        "Texto, URL, Wi-Fi, email, teléfono, SMS, contacto vCard y ubicación.",
+        "Vista previa en vivo mientras escribís.",
+        "Guardado del PNG en Pictures/QRLab, compartir y copiar contenido.",
+        "No usa la cámara: solo genera códigos QR.",
+        "Funciona sin conexión.",
+      ],
+      imagen: "qrlab",
+      enlace:
+        "https://github.com/marcoszinga94/apks-android/releases/download/qrlab-v1.0/QRLab-1.0.apk",
+      version: "v1.0",
+      plataformas: ["Android"],
+      peso: "7,1 MB",
+      paquete: "com.mz.qrlab",
+      minAndroid: "Android 8.0 o superior",
+      arquitectura: "Universal",
+      permisos: ["Almacenamiento (para guardar el PNG)"],
+      capturas: [
+        {
+          src: "/Images/apps/qrlab/texto.webp",
+          alt: "QRLab generando un código QR de texto",
+        },
+        {
+          src: "/Images/apps/qrlab/wifi.webp",
+          alt: "QRLab generando un código QR de Wi-Fi",
+        },
+      ],
+      primerosPasos: [
+        "Elegí el tipo de QR que querés generar.",
+        "Completá los datos y revisá la vista previa.",
+        "Tocá Guardar para bajar el PNG, Compartir para enviarlo o Copiar contenido.",
+      ],
+      notas: ["Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store."],
+      repositorio: "https://github.com/marcoszinga94/apks-android",
+      publico: true,
+    },
+    {
+      nombre: "LocalIA",
+      slug: "localia",
+      descripcion:
+        "Asistente de IA local en tu teléfono con modelos GGUF y dictado Whisper, sin enviar datos a la nube.",
+      descripcionLarga:
+        "Corre modelos de lenguaje GGUF en el propio dispositivo con llama.cpp y suma dictado por voz con Whisper. La interfaz y las herramientas de agente funcionan en el teléfono, sin cuentas ni servicios externos. El APK no incluye modelos: se agrega un archivo .gguf desde la app.",
+      caracteristicas: [
+        "Modelos GGUF locales mediante llama-server (llama.cpp).",
+        "Chat y herramientas de agente en una interfaz local.",
+        "Dictado por voz con whisper.cpp.",
+        "Gestión de modelos .gguf desde la propia app.",
+        "Los datos y las conversaciones quedan en el dispositivo.",
+        "Compatible con teléfonos arm64; el modelo se agrega por separado.",
+      ],
+      imagen: "localia",
+      enlace:
+        "https://github.com/marcoszinga94/apks-android/releases/download/localia-v1.5/LocalIA-1.5.apk",
+      version: "v1.5",
+      plataformas: ["Android"],
+      peso: "9,8 MB",
+      paquete: "com.local.qwen3",
+      minAndroid: "Android 8.0 o superior",
+      arquitectura: "arm64-v8a",
+      permisos: ["Micrófono", "Almacenamiento (modelos y archivos)"],
+      primerosPasos: [
+        "Copiá un modelo GGUF compatible al teléfono, por ejemplo Qwen3 1.7B Q4.",
+        "Abrí LocalIA y tocá «Agregar modelo .gguf» para seleccionarlo.",
+        "Elegí el modelo y esperá a que arranque el servidor local para chatear o dictar.",
+      ],
+      notas: [
+        "El APK no incluye modelos: tenés que agregar un archivo .gguf.",
+        "Solo funciona en dispositivos con CPU arm64-v8a.",
+        "Se instala desde un APK firmado con clave de desarrollo, fuera de Play Store.",
+      ],
+      repositorio: "https://github.com/marcoszinga94/apks-android",
+      publico: true,
+    },
   ],
   socialLinks: [
     { name: "Email", url: "marcoszinga94@gmail.com" },
@@ -368,7 +543,7 @@ const data: PortfolioData = {
 /** Proyectos públicos: son los únicos que se muestran en la landing. */
 export const proyectosPublicos = data.proyectos.filter((proyecto) => proyecto.publico !== false);
 
-/** Apps de escritorio públicas con instaladores. */
+/** Apps públicas con instaladores o APK descargable. */
 export const instalablesPublicos = data.instalables.filter(
   (instalable) => instalable.publico !== false,
 );

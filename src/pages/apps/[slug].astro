@@ -23,7 +23,23 @@ const { instalable } = Astro.props as Props;
 const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
 const pageUrl = `${site}/apps/${instalable.slug}/`;
 const imageUrl = `${site}/Images/apps/${instalable.imagen}.webp`;
-const related = instalablesPublicos.filter((item) => item.slug !== instalable.slug);
+const esAndroid = instalable.plataformas.includes("Android");
+const appLabel = esAndroid ? "App Android" : "App de escritorio";
+const related = [
+  ...instalablesPublicos.filter(
+    (item) => item.slug !== instalable.slug && item.plataformas.includes("Android") === esAndroid,
+  ),
+  ...instalablesPublicos.filter(
+    (item) => item.slug !== instalable.slug && item.plataformas.includes("Android") !== esAndroid,
+  ),
+].slice(0, 3);
+const pasosInstalacion = [
+  "Descargá el APK desde el botón de esta página, directamente en tu teléfono.",
+  "Abrí el archivo desde la notificación o desde la carpeta Descargas.",
+  "Si Android lo pide, habilitá «Instalar apps desconocidas» para el navegador o el administrador de archivos.",
+  "Tocá Instalar. Si Play Protect muestra un aviso, elegí «Más detalles» y después «Instalar de todos modos».",
+  "Abrí la app desde la pantalla de inicio y aceptá los permisos que correspondan.",
+];
 
 const breadcrumbSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -48,7 +64,9 @@ const appSchema = JSON.stringify({
   image: imageUrl,
   url: pageUrl,
   applicationCategory: "UtilitiesApplication",
-  operatingSystem: instalable.plataformas.join(", "),
+  operatingSystem: esAndroid
+    ? (instalable.minAndroid ?? "Android")
+    : instalable.plataformas.join(", "),
   softwareVersion: instalable.version,
   fileSize: instalable.peso,
   downloadUrl: instalable.enlace,
@@ -58,10 +76,18 @@ const appSchema = JSON.stringify({
 ---
 
 <Layout
-  title={`${instalable.nombre} | App de escritorio | Marcos Zingaretti`}
-  description={instalable.descripcion}
+  title={
+    esAndroid
+      ? `${instalable.nombre} para Android | Descargar APK | Marcos Zingaretti`
+      : `${instalable.nombre} | App de escritorio | Marcos Zingaretti`
+  }
+  description={
+    esAndroid ? `${instalable.descripcion} Descargá el APK para Android.` : instalable.descripcion
+  }
   image={imageUrl}
-  imageAlt={`Captura de ${instalable.nombre}`}
+  imageAlt={
+    esAndroid ? `Portada de ${instalable.nombre} para Android` : `Captura de ${instalable.nombre}`
+  }
   imageWidth={1200}
   imageHeight={675}
 >
@@ -89,7 +115,7 @@ const appSchema = JSON.stringify({
     <div class="mt-10 flex flex-col items-start gap-8" data-reveal>
       <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
         <span class="size-1.5 rounded-full bg-acento"></span>
-        App de escritorio · {instalable.version}
+        {appLabel} · {instalable.version}
       </span>
 
       <h1 class="max-w-[780px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl leading-none font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
@@ -106,7 +132,7 @@ const appSchema = JSON.stringify({
           class="inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white ring-1 ring-white/10 transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0 active:scale-[0.99]"
         >
           <Icon name="ph:download-simple" class="size-5" />
-          Descargar {instalable.version}
+          {esAndroid ? `Descargar APK ${instalable.version}` : `Descargar ${instalable.version}`}
         </a>
 
         <a
@@ -177,17 +203,55 @@ const appSchema = JSON.stringify({
               <dt class="text-claro/50">Versión</dt>
               <dd class="font-semibold text-claro">{instalable.version}</dd>
             </div>
-            <div class="flex items-baseline justify-between gap-4">
-              <dt class="text-claro/50">Plataformas</dt>
-              <dd class="text-right font-semibold text-claro">
-                {instalable.plataformas.join(", ")}
-              </dd>
-            </div>
+            {esAndroid ? (
+              <>
+                {instalable.paquete && (
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="text-claro/50">Paquete</dt>
+                    <dd class="text-right text-xs font-semibold break-all text-claro">
+                      {instalable.paquete}
+                    </dd>
+                  </div>
+                )}
+                {instalable.minAndroid && (
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="text-claro/50">Sistema</dt>
+                    <dd class="text-right font-semibold text-claro">{instalable.minAndroid}</dd>
+                  </div>
+                )}
+                {instalable.arquitectura && (
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="text-claro/50">Arquitectura</dt>
+                    <dd class="text-right font-semibold text-claro">{instalable.arquitectura}</dd>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="text-claro/50">Plataformas</dt>
+                <dd class="text-right font-semibold text-claro">
+                  {instalable.plataformas.join(", ")}
+                </dd>
+              </div>
+            )}
             <div class="flex items-baseline justify-between gap-4">
               <dt class="text-claro/50">Peso</dt>
               <dd class="font-semibold text-claro">{instalable.peso}</dd>
             </div>
           </dl>
+
+          {instalable.permisos && instalable.permisos.length > 0 && (
+            <div class="mt-6 border-t border-borde pt-4">
+              <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Permisos</p>
+              <ul class="mt-2 flex flex-wrap gap-2">
+                {instalable.permisos.map((permiso) => (
+                  <li class="rounded-full border border-borde bg-elevada/50 px-3 py-1 text-xs font-medium text-claro/60">
+                    {permiso}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {instalable.tecnologias && instalable.tecnologias.length > 0 && (
             <ul class="mt-6 flex flex-wrap gap-2 border-t border-borde pt-6">
@@ -214,19 +278,136 @@ const appSchema = JSON.stringify({
           data-reveal-delay="200"
         >
           <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Descarga</p>
-          <a
-            href={instalable.enlace}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-3 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
-          >
-            Ver releases en GitHub
-            <Icon name="ph:arrow-up-right" class="size-4" />
-          </a>
+          <div class="mt-3 flex flex-col items-start gap-2">
+            <a
+              href={instalable.enlace}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+            >
+              {esAndroid ? "Descargar APK en GitHub" : "Ver releases en GitHub"}
+              <Icon name="ph:arrow-up-right" class="size-4" />
+            </a>
+            {instalable.repositorio && (
+              <a
+                href={instalable.repositorio}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
+              >
+                Ver canal de descargas
+                <Icon name="ph:arrow-up-right" class="size-4" />
+              </a>
+            )}
+          </div>
         </div>
       </aside>
     </div>
   </section>
+
+  {instalable.capturas && instalable.capturas.length > 0 && (
+    <section class="relative">
+      <div class="border-t border-borde pt-8" data-reveal>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">Capturas</p>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+          Así se ve {instalable.nombre}
+        </h2>
+      </div>
+
+      <div class="mt-8 grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {instalable.capturas.map((captura, index) => (
+          <figure
+            class:list={[
+              "min-w-0 overflow-hidden rounded-2xl border border-borde bg-superficie/60",
+              captura.completa && "sm:col-span-2 lg:col-span-3",
+            ]}
+            data-reveal
+            data-reveal-delay={(index % 3) * 100}
+          >
+            <img
+              src={captura.src}
+              alt={captura.alt}
+              width={captura.completa ? 1000 : 540}
+              height={captura.completa ? 450 : 1200}
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full"
+            />
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {esAndroid && (
+    <section class="relative" aria-labelledby="instalacion">
+      <div class="border-t border-borde pt-8" data-reveal>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">Instalación</p>
+        <h2 id="instalacion" class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+          Cómo instalar {instalable.nombre}
+        </h2>
+        <p class="mt-4 max-w-[680px] text-base leading-relaxed text-claro/70">
+          La app se distribuye como APK fuera de Play Store. Seguí estos pasos en tu teléfono
+          Android:
+        </p>
+      </div>
+
+      <div class="mt-8 grid min-w-0 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <ol class="space-y-4" data-reveal>
+          {pasosInstalacion.map((paso, index) => (
+            <li class="flex items-start gap-4 rounded-2xl border border-borde bg-superficie/60 p-5">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-acento/10 text-sm font-bold text-acento">
+                {index + 1}
+              </span>
+              <p class="text-sm leading-relaxed text-claro/70">{paso}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="space-y-6">
+          {instalable.primerosPasos && instalable.primerosPasos.length > 0 && (
+            <div
+              class="rounded-2xl border border-borde bg-superficie/60 p-6"
+              data-reveal
+              data-reveal-delay="100"
+            >
+              <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
+                Primeros pasos
+              </p>
+              <ul class="mt-4 space-y-3">
+                {instalable.primerosPasos.map((item) => (
+                  <li class="flex items-start gap-3 text-sm leading-relaxed text-claro/70">
+                    <Icon name="ph:check-circle" class="mt-0.5 size-5 shrink-0 text-acento" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {instalable.notas && instalable.notas.length > 0 && (
+            <div
+              class="rounded-2xl border border-acento/30 bg-acento/5 p-6"
+              data-reveal
+              data-reveal-delay="150"
+            >
+              <p class="text-xs font-semibold tracking-widest text-acento uppercase">
+                Tener en cuenta
+              </p>
+              <ul class="mt-4 space-y-3">
+                {instalable.notas.map((nota) => (
+                  <li class="flex items-start gap-3 text-sm leading-relaxed text-claro/70">
+                    <Icon name="ph:info" class="mt-0.5 size-4 shrink-0 text-acento" />
+                    {nota}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="relative">
     <div

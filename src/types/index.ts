@@ -30,6 +30,14 @@ export interface Lenguaje {
   repos: number;
 }
 
+/** Captura de pantalla de una app en su ficha individual. */
+export interface CapturaApp {
+  src: string;
+  alt: string;
+  /** Ocupa todo el ancho de la galería (capturas horizontales). */
+  completa?: boolean;
+}
+
 export interface Instalable {
   nombre: string;
   /** Slug de la ficha: /apps/<slug>/ */
@@ -43,6 +51,17 @@ export interface Instalable {
   plataformas: string[];
   peso: string;
   tecnologias?: string[];
+  /** Datos extra para apps Android. */
+  paquete?: string;
+  minAndroid?: string;
+  arquitectura?: string;
+  permisos?: string[];
+  capturas?: CapturaApp[];
+  /** Pasos específicos de la app después de instalarla. */
+  primerosPasos?: string[];
+  notas?: string[];
+  /** Repositorio o canal de releases de la app. */
+  repositorio?: string;
   /** Si es false, la app no se muestra en la landing. */
   publico?: boolean;
 }
