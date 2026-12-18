@@ -1,0 +1,294 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+import InstallableCard from "../../components/ui/installableCard.astro";
+import WhatsAppButton from "../../components/ui/WhatsAppButton.astro";
+import type { Instalable } from "../../types";
+import { instalablesPublicos } from "../../data/cv";
+
+export const prerender = true;
+
+interface Props {
+  instalable: Instalable;
+}
+
+export function getStaticPaths() {
+  return instalablesPublicos.map((instalable) => ({
+    params: { slug: instalable.slug },
+    props: { instalable },
+  }));
+}
+
+const { instalable } = Astro.props as Props;
+const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
+const pageUrl = `${site}/apps/${instalable.slug}/`;
+const imageUrl = `${site}/Images/apps/${instalable.imagen}.webp`;
+const related = instalablesPublicos.filter((item) => item.slug !== instalable.slug);
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: `${site}/` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Apps",
+      item: `${site}/#apps`,
+    },
+    { "@type": "ListItem", position: 3, name: instalable.nombre, item: pageUrl },
+  ],
+});
+
+const appSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: instalable.nombre,
+  description: instalable.descripcion,
+  image: imageUrl,
+  url: pageUrl,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: instalable.plataformas.join(", "),
+  softwareVersion: instalable.version,
+  fileSize: instalable.peso,
+  downloadUrl: instalable.enlace,
+  creator: { "@id": `${site}/#persona` },
+  ...(instalable.tecnologias ? { keywords: instalable.tecnologias.join(", ") } : {}),
+});
+---
+
+<Layout
+  title={`${instalable.nombre} | App de escritorio | Marcos Zingaretti`}
+  description={instalable.descripcion}
+  image={imageUrl}
+  imageAlt={`Captura de ${instalable.nombre}`}
+  imageWidth={1200}
+  imageHeight={675}
+>
+  <section class="relative scroll-mt-28">
+    <nav aria-label="Migas de pan" class="flex flex-wrap items-center gap-2 text-xs text-claro/50">
+      <a
+        href="/"
+        class="inline-flex min-h-6 items-center transition-colors duration-300 ease-fluid hover:text-claro"
+      >
+        Inicio
+      </a>
+      <span aria-hidden="true">/</span>
+      <a
+        href="/#apps"
+        class="inline-flex min-h-6 items-center transition-colors duration-300 ease-fluid hover:text-claro"
+      >
+        Apps
+      </a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" class="text-claro/70">
+        {instalable.nombre}
+      </span>
+    </nav>
+
+    <div class="mt-10 flex flex-col items-start gap-8" data-reveal>
+      <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
+        <span class="size-1.5 rounded-full bg-acento"></span>
+        App de escritorio · {instalable.version}
+      </span>
+
+      <h1 class="max-w-[780px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl leading-none font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
+        {instalable.nombre}
+      </h1>
+
+      <p class="max-w-[680px] text-lg leading-relaxed text-claro/70">{instalable.descripcion}</p>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a
+          href={instalable.enlace}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white ring-1 ring-white/10 transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0 active:scale-[0.99]"
+        >
+          <Icon name="ph:download-simple" class="size-5" />
+          Descargar {instalable.version}
+        </a>
+
+        <a
+          href="/#apps"
+          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+        >
+          <Icon
+            name="ph:arrow-left"
+            class="size-4 transition-transform duration-300 ease-fluid group-hover:-translate-x-1"
+          />
+          Volver a apps
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 overflow-hidden rounded-2xl border border-borde bg-superficie/60" data-reveal>
+      <img
+        src={`/Images/apps/${instalable.imagen}.webp`}
+        alt={`Captura de ${instalable.nombre}`}
+        width={1200}
+        height={675}
+        loading="eager"
+        fetchpriority="high"
+        class="h-auto w-full"
+      />
+    </div>
+  </section>
+
+  <section class="relative">
+    <div class="grid min-w-0 gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+      <div class="min-w-0" data-reveal>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">En detalle</p>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+          Qué hace {instalable.nombre}
+        </h2>
+
+        {instalable.descripcionLarga && (
+          <p class="mt-6 max-w-[680px] text-base leading-relaxed text-claro/70">
+            {instalable.descripcionLarga}
+          </p>
+        )}
+
+        {instalable.caracteristicas && instalable.caracteristicas.length > 0 && (
+          <div class="mt-8">
+            <h3 class="text-xl font-bold">Características</h3>
+            <ul class="mt-4 space-y-3">
+              {instalable.caracteristicas.map((item) => (
+                <li class="flex items-start gap-3 text-base leading-relaxed text-claro/70">
+                  <Icon name="ph:check-circle" class="mt-1 size-5 shrink-0 text-acento" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <aside class="space-y-6">
+        <div
+          class="rounded-2xl border border-borde bg-superficie/60 p-6"
+          data-reveal
+          data-reveal-delay="150"
+        >
+          <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Ficha técnica</p>
+
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-claro/50">Versión</dt>
+              <dd class="font-semibold text-claro">{instalable.version}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-claro/50">Plataformas</dt>
+              <dd class="text-right font-semibold text-claro">
+                {instalable.plataformas.join(", ")}
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-claro/50">Peso</dt>
+              <dd class="font-semibold text-claro">{instalable.peso}</dd>
+            </div>
+          </dl>
+
+          {instalable.tecnologias && instalable.tecnologias.length > 0 && (
+            <ul class="mt-6 flex flex-wrap gap-2 border-t border-borde pt-6">
+              {instalable.tecnologias.map((tecnologia) => (
+                <li class="inline-flex items-center gap-2 rounded-full border border-borde bg-elevada/50 px-3 py-1 text-xs font-medium text-claro/70">
+                  <img
+                    src={`/Images/stacks/${tecnologia}.svg`}
+                    alt=""
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                    class="size-4"
+                  />
+                  {tecnologia}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div
+          class="rounded-2xl border border-borde bg-superficie/60 p-6"
+          data-reveal
+          data-reveal-delay="200"
+        >
+          <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Descarga</p>
+          <a
+            href={instalable.enlace}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+          >
+            Ver releases en GitHub
+            <Icon name="ph:arrow-up-right" class="size-4" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="relative">
+    <div
+      class="rounded-3xl border border-borde bg-superficie px-6 py-16 text-center sm:px-12"
+      data-reveal
+    >
+      <p class="text-xs font-semibold tracking-widest text-acento uppercase">Siguiente paso</p>
+      <h2 class="mx-auto mt-6 max-w-[680px] text-4xl font-bold tracking-tight sm:text-5xl">
+        ¿Necesitás una app a medida para tu negocio?
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-claro/70">
+        Contame qué necesitás y te respondo en menos de 24 horas. Sin costo y sin compromiso.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+        <WhatsAppButton
+          message={`Hola Marcos, vi ${instalable.nombre} y quiero una app a medida para mi negocio.`}
+          label="Hablar por WhatsApp"
+        />
+        <a
+          href="/#apps"
+          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+        >
+          <Icon
+            name="ph:arrow-left"
+            class="size-4 transition-transform duration-300 ease-fluid group-hover:-translate-x-1"
+          />
+          Volver a apps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="relative scroll-mt-28">
+      <div class="border-t border-borde pt-8" data-reveal>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">Seguir explorando</p>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Otras apps</h2>
+      </div>
+
+      <div class="mt-12 grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((item, index) => (
+          <div data-reveal data-reveal-delay={index * 100} class="min-w-0">
+            <InstallableCard instalable={item} />
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10" data-reveal>
+        <a
+          href="/#apps"
+          class="group inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+        >
+          Ver todas las apps
+          <Icon
+            name="ph:arrow-right"
+            class="size-4 transition-transform duration-300 ease-fluid group-hover:translate-x-1"
+          />
+        </a>
+      </div>
+    </section>
+  )}
+
+  <script type="application/ld+json" set:html={breadcrumbSchema} />
+  <script type="application/ld+json" set:html={appSchema} />
+</Layout>

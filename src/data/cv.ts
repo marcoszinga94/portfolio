@@ -193,7 +193,15 @@ const data: PortfolioData = {
   instalables: [
     {
       nombre: "Negocios Inmobiliarios",
+      slug: "negocios-inmobiliarios",
       descripcion: "Sistema de gestión inmobiliaria para Windows, con actualizaciones firmadas.",
+      descripcionLarga:
+        "Aplicación de escritorio para Windows pensada para ordenar la gestión diaria de una inmobiliaria desde un mismo lugar. Se distribuye con instalador y actualizaciones firmadas, para que cada nueva versión llegue de forma segura y directa.",
+      caracteristicas: [
+        "Interfaz nativa para Windows.",
+        "Actualizaciones firmadas que garantizan versiones íntegras.",
+        "Descarga directa desde GitHub Releases.",
+      ],
       imagen: "negocios-inmobiliarios",
       enlace: "https://github.com/marcoszinga94/gestion-inmobiliaria-releases/releases/latest",
       version: "v0.3.1",
@@ -203,8 +211,17 @@ const data: PortfolioData = {
     },
     {
       nombre: "DictaVoz",
+      slug: "dictavoz",
       descripcion:
         "Dictado por voz con modelos locales de Whisper. Atajo global y funcionamiento sin conexión.",
+      descripcionLarga:
+        "Dictado por voz que funciona con modelos locales de Whisper: hablás y el texto aparece donde estés escribiendo. Incluye un atajo global para iniciar el dictado desde cualquier aplicación y funciona sin conexión, porque el procesamiento ocurre en tu equipo.",
+      caracteristicas: [
+        "Dictado por voz con modelos locales de Whisper.",
+        "Atajo global para dictar desde cualquier aplicación.",
+        "Funciona sin conexión a internet.",
+        "Disponible para Windows y Linux.",
+      ],
       imagen: "dictavoz",
       enlace: "https://github.com/marcoszinga94/mz-dictavoz/releases/latest",
       version: "v0.1.7",
@@ -215,7 +232,16 @@ const data: PortfolioData = {
     },
     {
       nombre: "Auto-clicker",
+      slug: "auto-clicker",
       descripcion: "Automatización de clics con interfaz nativa. Build en Rust y variante GTK4.",
+      descripcionLarga:
+        "Herramienta para automatizar clics con interfaz nativa. La build principal está hecha en Rust y también existe una variante con GTK4 para Linux, pensada para tareas repetitivas que necesitan pulsaciones constantes.",
+      caracteristicas: [
+        "Automatización de clics con interfaz nativa.",
+        "Build principal en Rust.",
+        "Variante GTK4 para Linux.",
+        "Disponible para Windows y Linux.",
+      ],
       imagen: "auto-clicker",
       enlace: "https://github.com/marcoszinga94/mz-auto-clicker/releases/latest",
       version: "v0.1.2",

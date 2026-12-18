@@ -32,7 +32,11 @@ export interface Lenguaje {
 
 export interface Instalable {
   nombre: string;
+  /** Slug de la ficha: /apps/<slug>/ */
+  slug: string;
   descripcion: string;
+  descripcionLarga?: string;
+  caracteristicas?: string[];
   imagen: string;
   enlace: string;
   version: string;
