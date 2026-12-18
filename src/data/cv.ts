@@ -48,7 +48,7 @@ const data: PortfolioData = {
       fecha: "2021 - Actualidad",
       titulo: "Desarrollador Full Stack Freelance",
       descripcion:
-        "Diseño y desarrollo webs, sistemas y apps a medida para negocios y profesionales. 6 proyectos web y 3 apps de escritorio publicados para clínicas, gimnasios, agro y educación.",
+        "Diseño y desarrollo webs, sistemas y apps a medida para negocios y profesionales. 5 proyectos web y 3 apps de escritorio publicados para clínicas, gimnasios, agro y educación.",
     },
     {
       fecha: "2025 - 2028",
