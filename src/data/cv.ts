@@ -203,10 +203,13 @@ const data: PortfolioData = {
         "Descarga directa desde GitHub Releases.",
       ],
       imagen: "negocios-inmobiliarios",
-      enlace: "https://github.com/marcoszinga94/gestion-inmobiliaria-releases/releases/latest",
+      enlace:
+        "https://github.com/marcoszinga94/gestion-inmobiliaria-releases/releases/download/v0.3.1/Negocios.Inmobiliarios_0.3.1_x64-setup.exe",
+      releaseUrl:
+        "https://github.com/marcoszinga94/gestion-inmobiliaria-releases/releases/tag/v0.3.1",
       version: "v0.3.1",
       plataformas: ["Windows"],
-      peso: "3,4 MB",
+      peso: "3,6 MB",
       publico: true,
     },
     {
@@ -223,10 +226,12 @@ const data: PortfolioData = {
         "Disponible para Windows y Linux.",
       ],
       imagen: "dictavoz",
-      enlace: "https://github.com/marcoszinga94/mz-dictavoz/releases/latest",
+      enlace:
+        "https://github.com/marcoszinga94/dictavoz/releases/download/v0.1.7/DictaVoz-Setup.exe",
+      releaseUrl: "https://github.com/marcoszinga94/dictavoz/releases/tag/v0.1.7",
       version: "v0.1.7",
       plataformas: ["Windows", "Linux"],
-      peso: "24 MB",
+      peso: "25,1 MB",
       tecnologias: ["Python"],
       publico: true,
     },
@@ -243,10 +248,12 @@ const data: PortfolioData = {
         "Disponible para Windows y Linux.",
       ],
       imagen: "auto-clicker",
-      enlace: "https://github.com/marcoszinga94/mz-auto-clicker/releases/latest",
+      enlace:
+        "https://github.com/marcoszinga94/auto-clicker/releases/download/v0.1.2/AutoClicker.exe",
+      releaseUrl: "https://github.com/marcoszinga94/auto-clicker/releases/tag/v0.1.2",
       version: "v0.1.2",
       plataformas: ["Windows", "Linux"],
-      peso: "11,2 MB",
+      peso: "11,7 MB",
       tecnologias: ["Rust", "Python"],
       publico: true,
     },
@@ -268,6 +275,7 @@ const data: PortfolioData = {
       imagen: "afinador",
       enlace:
         "https://github.com/marcoszinga94/apks-android/releases/download/afinador-v1.0/Afinador-1.0.apk",
+      releaseUrl: "https://github.com/marcoszinga94/apks-android/releases/tag/afinador-v1.0",
       version: "v1.0",
       plataformas: ["Android"],
       peso: "6,1 MB",
@@ -317,6 +325,7 @@ const data: PortfolioData = {
       imagen: "pizarra",
       enlace:
         "https://github.com/marcoszinga94/apks-android/releases/download/pizarra-v1.0/Pizarra-1.0.apk",
+      releaseUrl: "https://github.com/marcoszinga94/apks-android/releases/tag/pizarra-v1.0",
       version: "v1.0",
       plataformas: ["Android"],
       peso: "6,5 MB",
@@ -361,6 +370,7 @@ const data: PortfolioData = {
       imagen: "qrlab",
       enlace:
         "https://github.com/marcoszinga94/apks-android/releases/download/qrlab-v1.0/QRLab-1.0.apk",
+      releaseUrl: "https://github.com/marcoszinga94/apks-android/releases/tag/qrlab-v1.0",
       version: "v1.0",
       plataformas: ["Android"],
       peso: "7,1 MB",
@@ -404,8 +414,9 @@ const data: PortfolioData = {
       ],
       imagen: "localia",
       enlace:
-        "https://github.com/marcoszinga94/apks-android/releases/download/localia-v1.5/LocalIA-1.5.apk",
-      version: "v1.5",
+        "https://github.com/marcoszinga94/apks-android/releases/download/localia-v1.6/LocalIA-1.6.apk",
+      releaseUrl: "https://github.com/marcoszinga94/apks-android/releases/tag/localia-v1.6",
+      version: "v1.6",
       plataformas: ["Android"],
       peso: "9,8 MB",
       paquete: "com.local.qwen3",

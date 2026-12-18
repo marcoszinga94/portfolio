@@ -1,4 +1,5 @@
-import data, { instalablesPublicos, proyectosPublicos } from "../src/data/cv.ts";
+import data, { proyectosPublicos } from "../src/data/cv.ts";
+import { instalablesPublicos } from "../src/data/instalables.ts";
 
 const site = (process.env.PUBLIC_SITE_URL ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
 

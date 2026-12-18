@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 import InstallableCard from "../../components/ui/installableCard.astro";
 import WhatsAppButton from "../../components/ui/WhatsAppButton.astro";
 import type { Instalable } from "../../types";
-import { instalablesPublicos } from "../../data/cv";
+import { instalablesPublicos } from "../../data/instalables";
 
 export const prerender = true;
 
@@ -115,7 +115,7 @@ const appSchema = JSON.stringify({
     <div class="mt-10 flex flex-col items-start gap-8" data-reveal>
       <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
         <span class="size-1.5 rounded-full bg-acento"></span>
-        {appLabel} · {instalable.version}
+        {appLabel} · <span data-release-version={instalable.slug}>{instalable.version}</span>
       </span>
 
       <h1 class="max-w-[780px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl leading-none font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
@@ -129,10 +129,12 @@ const appSchema = JSON.stringify({
           href={instalable.enlace}
           target="_blank"
           rel="noopener noreferrer"
+          data-release-download={instalable.slug}
           class="inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white ring-1 ring-white/10 transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0 active:scale-[0.99]"
         >
           <Icon name="ph:download-simple" class="size-5" />
-          {esAndroid ? `Descargar APK ${instalable.version}` : `Descargar ${instalable.version}`}
+          {esAndroid ? "Descargar APK" : "Descargar"}{" "}
+          <span data-release-version={instalable.slug}>{instalable.version}</span>
         </a>
 
         <a
@@ -201,7 +203,9 @@ const appSchema = JSON.stringify({
           <dl class="mt-4 space-y-3 text-sm">
             <div class="flex items-baseline justify-between gap-4">
               <dt class="text-claro/50">Versión</dt>
-              <dd class="font-semibold text-claro">{instalable.version}</dd>
+              <dd class="font-semibold text-claro" data-release-version={instalable.slug}>
+                {instalable.version}
+              </dd>
             </div>
             {esAndroid ? (
               <>
@@ -236,7 +240,9 @@ const appSchema = JSON.stringify({
             )}
             <div class="flex items-baseline justify-between gap-4">
               <dt class="text-claro/50">Peso</dt>
-              <dd class="font-semibold text-claro">{instalable.peso}</dd>
+              <dd class="font-semibold text-claro" data-release-size={instalable.slug}>
+                {instalable.peso}
+              </dd>
             </div>
           </dl>
 
@@ -283,11 +289,24 @@ const appSchema = JSON.stringify({
               href={instalable.enlace}
               target="_blank"
               rel="noopener noreferrer"
+              data-release-download={instalable.slug}
               class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
             >
-              {esAndroid ? "Descargar APK en GitHub" : "Ver releases en GitHub"}
+              {esAndroid ? "Descargar APK en GitHub" : "Descargar instalador en GitHub"}
               <Icon name="ph:arrow-up-right" class="size-4" />
             </a>
+            {instalable.releaseUrl && (
+              <a
+                href={instalable.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-release-url={instalable.slug}
+                class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
+              >
+                Ver release en GitHub
+                <Icon name="ph:arrow-up-right" class="size-4" />
+              </a>
+            )}
             {instalable.repositorio && (
               <a
                 href={instalable.repositorio}

@@ -62,6 +62,10 @@ export interface Instalable {
   notas?: string[];
   /** Repositorio o canal de releases de la app. */
   repositorio?: string;
+  /** URL de la página de la release en GitHub (se completa desde la API). */
+  releaseUrl?: string;
+  /** Fecha ISO de publicación de la release en GitHub. */
+  publishedAt?: string;
   /** Si es false, la app no se muestra en la landing. */
   publico?: boolean;
 }
