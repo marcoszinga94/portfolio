@@ -91,12 +91,7 @@ function html(inner, extraCss = "") {
 
 const INFO_CSS = `
   .info { position: absolute; inset: 0; padding: 68px 72px; display: flex; flex-direction: column; color: #0a0a0a; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700;
-    letter-spacing: 2.4px; text-transform: uppercase; color: #ff3b3b;
-  }
-  .eyebrow .dot { width: 10px; height: 10px; border-radius: 9999px; background: #ff3b3b; }
-  .info h1 { font-size: 54px; font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; margin-top: 14px; }
+  .info h1 { font-size: 54px; font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; }
   .lead { font-size: 25px; line-height: 1.4; color: #555; margin-top: 14px; }
   .card {
     background: #fff; border: 1px solid #e5e5e5; border-radius: 22px;
@@ -137,7 +132,6 @@ templates.push({
   html: html(
     `<div class="info cover">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Servicios</div>
         <h1>Desarrollo web y<br />software a medida</h1>
       </div>
     </div>
@@ -168,7 +162,6 @@ templates.push({
   html: html(
     `<div class="info">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Servicios</div>
         <h1>Desarrollo web,<br />sistemas de gestión<br />y software a medida</h1>
         <p class="lead">Soluciones digitales funcionales.</p>
       </div>
@@ -237,7 +230,6 @@ templates.push({
   html: html(
     `<div class="info">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Servicios</div>
         <h1>¿Qué puedo desarrollar?</h1>
       </div>
       <div class="list">
@@ -256,7 +248,7 @@ templates.push({
     </div>`,
     `${INFO_CSS}
     .info { padding: 56px 64px; }
-    .info h1 { font-size: 52px; margin-top: 12px; }
+    .info h1 { font-size: 52px; }
     .list { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
     .item { flex: 1; display: flex; align-items: center; gap: 22px; padding: 16px 26px; }
     .item .ibox { width: 60px; height: 60px; border-radius: 16px; }
@@ -272,7 +264,6 @@ templates.push({
   html: html(
     `<div class="info projects">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Proyectos</div>
         <h1>Proyectos reales en producción</h1>
       </div>
       <div class="bento">
@@ -328,7 +319,6 @@ templates.push({
   html: html(
     `<div class="info">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Proceso</div>
         <h1>Forma de trabajo</h1>
       </div>
       <div class="steps">
@@ -364,7 +354,6 @@ templates.push({
   html: html(
     `<div class="info">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Cotización</div>
         <h1>¿Qué necesito para cotizar?</h1>
       </div>
       <div class="reqs">
