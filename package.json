@@ -20,6 +20,7 @@
     "generate-instagram": "node scripts/generate-instagram-assets.mjs",
     "generate-carousels": "node scripts/generate-instagram-carousels.mjs",
     "generate-reels": "node scripts/generate-instagram-reels.mjs",
+    "generate-mercadolibre": "node scripts/generate-mercadolibre-images.mjs",
     "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {

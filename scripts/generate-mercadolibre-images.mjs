@@ -1,0 +1,326 @@
+import { spawn, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+/**
+ * Genera imágenes 1200x1200 para publicaciones de servicios en Mercado Libre.
+ *
+ * Sigue la recomendación de la categoría Servicios: capturas reales de proyectos
+ * y foto del profesional, sin textos, logos, marcas de agua, bordes ni datos de
+ * contacto superpuestos.
+ *
+ * Salida: public/Images/MercadoLibre/01-portada.jpg … 06-marcos.jpg
+ *
+ * Uso:
+ *   npm run generate-mercadolibre
+ */
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const OUT_DIR = path.join(ROOT, "public/Images/MercadoLibre");
+const DEBUG_PORT = Number(process.env.CHROME_PORT || 9366);
+const SIZE = 1200;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function readB64(rel) {
+  return readFileSync(path.join(ROOT, rel)).toString("base64");
+}
+
+const selfieB64 = readB64("src/assets/selfie.webp");
+const shot = (rel) => `data:image/webp;base64,${readB64(rel)}`;
+
+const BASE_CSS = `
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; }
+  .canvas { position: relative; overflow: hidden; background: #000; width: ${SIZE}px; height: ${SIZE}px; }
+  .aurora { position: absolute; border-radius: 9999px; filter: blur(170px); }
+  .browser {
+    position: absolute; overflow: hidden; border-radius: 24px; background: #181818;
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px #313131;
+  }
+  .browser-bar {
+    height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 20px;
+    background: #181818; border-bottom: 1px solid #313131;
+  }
+  .browser-bar i { width: 12px; height: 12px; border-radius: 9999px; background: #313131; }
+  .browser-bar i:first-child { background: #ff3b3b; }
+  .browser img { display: block; width: 100%; height: auto; }
+  .phone {
+    position: absolute; padding: 10px; border-radius: 46px; background: #0b0b0b;
+    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px #313131;
+  }
+  .phone .screen { position: relative; overflow: hidden; border-radius: 36px; background: #000; }
+  .phone .screen img { display: block; width: 100%; height: auto; }
+  .phone .notch {
+    position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+    width: 86px; height: 22px; border-radius: 9999px; background: #000; z-index: 2;
+  }
+`;
+
+function html(inner, extraCss = "") {
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8" /><style>${BASE_CSS}${extraCss}</style></head><body><div class="canvas">${inner}</div></body></html>`;
+}
+
+function browser({ src, width, left, top, z = 1, rotate = 0 }) {
+  return `<div class="browser" style="width:${width}px;left:${left}px;top:${top}px;z-index:${z};transform:rotate(${rotate}deg)">
+    <div class="browser-bar"><i></i><i></i><i></i></div>
+    <img src="${shot(src)}" alt="" />
+  </div>`;
+}
+
+function phone({ src, width, left, top, z = 1, rotate = 0 }) {
+  return `<div class="phone" style="width:${width}px;left:${left}px;top:${top}px;z-index:${z};transform:rotate(${rotate}deg)">
+    <div class="notch"></div>
+    <div class="screen"><img src="${shot(src)}" alt="" /></div>
+  </div>`;
+}
+
+const AURORAS = `
+  <div class="aurora" style="width:860px;height:860px;background:#ff3b3b;left:-300px;top:-340px;opacity:.20"></div>
+  <div class="aurora" style="width:760px;height:760px;background:#ff7676;right:-300px;bottom:-320px;opacity:.13"></div>
+`;
+
+/* ----------------------------- Imágenes ----------------------------- */
+
+const templates = [];
+
+// 01 — Portada: web de escritorio + dos celulares
+templates.push({
+  name: "01-portada",
+  html: html(
+    `${AURORAS}
+    ${browser({ src: "public/Images/paginas/kura.webp", width: 1020, left: 90, top: 110 })}
+    ${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 286, left: 100, top: 545, z: 2, rotate: -5 })}
+    ${phone({ src: "public/Images/paginas/turnomaster/movil-1.webp", width: 286, left: 814, top: 585, z: 3, rotate: 5 })}`,
+  ),
+});
+
+// 02 — Webs institucionales y landing pages en ventanas de navegador
+templates.push({
+  name: "02-webs",
+  html: html(
+    `${AURORAS}
+    ${browser({ src: "public/Images/paginas/elsocorro.webp", width: 880, left: 160, top: 120 })}
+    ${browser({ src: "public/Images/paginas/turnomaster.webp", width: 520, left: 68, top: 740, z: 2 })}
+    ${browser({ src: "public/Images/paginas/argentista.webp", width: 520, left: 612, top: 740, z: 3 })}`,
+  ),
+});
+
+// 03 — Sistemas de gestión: paneles en escritorio + panel móvil
+templates.push({
+  name: "03-sistemas",
+  html: html(
+    `${AURORAS}
+    ${browser({ src: "public/Images/paginas/kura-medical/escritorio-2.webp", width: 960, left: 80, top: 110 })}
+    ${browser({ src: "public/Images/paginas/espartagym/escritorio-2.webp", width: 660, left: 470, top: 560, z: 2 })}
+    ${phone({ src: "public/Images/paginas/kura-medical/movil-2.webp", width: 270, left: 100, top: 580, z: 3 })}`,
+  ),
+});
+
+// 04 — Grilla con los cinco proyectos publicados
+templates.push({
+  name: "04-proyectos",
+  html: html(
+    `${AURORAS}
+    <div class="bento">
+      <div class="tile kura"><img src="${shot("public/Images/paginas/kura.webp")}" alt="" /></div>
+      <div class="tile esparta"><img src="${shot("public/Images/paginas/espartagym.webp")}" alt="" /></div>
+      <div class="tile turno"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
+      <div class="tile socorro"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
+      <div class="tile argentista"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
+    </div>`,
+    `
+    .bento {
+      position: absolute; inset: 70px; display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 340px 320px 352px;
+      gap: 24px;
+    }
+    .tile {
+      overflow: hidden; border-radius: 24px; background: #181818;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px #313131;
+    }
+    .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .kura { grid-column: span 7; }
+    .esparta { grid-column: span 5; }
+    .turno, .socorro { grid-column: span 6; }
+    .argentista { grid-column: span 12; }
+  `,
+  ),
+});
+
+// 05 — Diseño responsive: tres celulares
+templates.push({
+  name: "05-movil",
+  html: html(
+    `${AURORAS}
+    ${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 300, left: 90, top: 320 })}
+    ${phone({ src: "public/Images/paginas/turnomaster/movil-1.webp", width: 300, left: 450, top: 250, z: 2 })}
+    ${phone({ src: "public/Images/paginas/espartagym/movil-1.webp", width: 300, left: 810, top: 320, z: 3 })}`,
+  ),
+});
+
+// 06 — Profesional + proyectos reales
+templates.push({
+  name: "06-marcos",
+  html: html(
+    `${AURORAS}
+    <div class="avatar"><img src="data:image/webp;base64,${selfieB64}" alt="" /></div>
+    <div class="row">
+      <div class="mini"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
+      <div class="mini"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
+      <div class="mini"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
+    </div>`,
+    `
+    .avatar {
+      position: absolute; width: 600px; height: 600px; left: 300px; top: 150px;
+      border-radius: 9999px; overflow: hidden; border: 8px solid #ff3b3b;
+      box-shadow: 0 0 0 22px rgba(255, 59, 59, 0.12), 0 0 110px rgba(255, 59, 59, 0.28);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92) brightness(0.98); }
+    .row {
+      position: absolute; left: 60px; top: 848px; display: flex; gap: 24px;
+    }
+    .mini {
+      width: 344px; height: 194px; overflow: hidden; border-radius: 20px; background: #181818;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px #313131;
+    }
+    .mini img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  `,
+  ),
+});
+
+/* ----------------------------- Render ----------------------------- */
+
+function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    "chromium",
+    "chromium-browser",
+    "google-chrome",
+    "google-chrome-stable",
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (candidate.includes("/") && spawnSync(candidate, ["--version"]).status === 0)
+      return candidate;
+    const which = spawnSync("which", [candidate], { encoding: "utf8" });
+    if (which.status === 0 && which.stdout.trim()) return which.stdout.trim();
+  }
+  return null;
+}
+
+class CDP {
+  constructor(ws) {
+    this.ws = ws;
+    this.id = 0;
+    this.pending = new Map();
+    ws.addEventListener("message", (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.id && this.pending.has(msg.id)) {
+        const { resolve, reject } = this.pending.get(msg.id);
+        this.pending.delete(msg.id);
+        if (msg.error) reject(new Error(msg.error.message));
+        else resolve(msg.result);
+      }
+    });
+  }
+  send(method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const id = ++this.id;
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+}
+
+async function waitForBrowser() {
+  for (let i = 0; i < 100; i++) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`);
+      if (res.ok) return;
+    } catch {
+      /* arrancando */
+    }
+    await sleep(150);
+  }
+  throw new Error("Chromium no respondió");
+}
+
+const chromePath = findChrome();
+if (!chromePath) {
+  console.error("No encontré Chromium. Definí CHROME_PATH.");
+  process.exit(1);
+}
+
+mkdirSync(OUT_DIR, { recursive: true });
+const workDir = mkdtempSync(path.join(tmpdir(), "ml-images-"));
+const profileDir = mkdtempSync(path.join(tmpdir(), "ml-profile-"));
+
+const chrome = spawn(
+  chromePath,
+  [
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-gpu",
+    "--disable-dev-shm-usage",
+    "--hide-scrollbars",
+    "--no-first-run",
+    "--no-default-browser-check",
+    `--remote-debugging-port=${DEBUG_PORT}`,
+    `--user-data-dir=${profileDir}`,
+    "about:blank",
+  ],
+  { stdio: ["ignore", "ignore", "ignore"] },
+);
+
+try {
+  await waitForBrowser();
+  const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json();
+  const page = list.find((t) => t.type === "page");
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    ws.addEventListener("open", resolve);
+    ws.addEventListener("error", reject);
+  });
+
+  const cdp = new CDP(ws);
+  await cdp.send("Page.enable");
+
+  console.log(`Generando ${templates.length} imagen(es) en public/Images/MercadoLibre/\n`);
+
+  for (const t of templates) {
+    const file = path.join(workDir, `${t.name}.html`);
+    writeFileSync(file, t.html);
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: SIZE,
+      height: SIZE,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await cdp.send("Page.navigate", { url: `file://${file}` });
+    await sleep(500);
+    await cdp.send("Runtime.evaluate", {
+      expression:
+        "Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))])",
+      awaitPromise: true,
+    });
+    await sleep(300);
+
+    const { data: b64 } = await cdp.send("Page.captureScreenshot", {
+      format: "jpeg",
+      quality: 92,
+    });
+    const out = path.join(OUT_DIR, `${t.name}.jpg`);
+    writeFileSync(out, Buffer.from(b64, "base64"));
+    console.log(`  ✓ ${path.relative(ROOT, out)}  (${SIZE}x${SIZE})`);
+  }
+
+  ws.close();
+} finally {
+  chrome.kill("SIGKILL");
+  rmSync(workDir, { recursive: true, force: true });
+  rmSync(profileDir, { recursive: true, force: true });
+}
