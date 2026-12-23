@@ -30,6 +30,7 @@ function readB64(rel) {
 }
 
 const selfieB64 = readB64("src/assets/selfie.webp");
+const geminiB64 = readB64("src/assets/mercadolibre-portada-gemini.jpeg");
 const shot = (rel) => `data:image/webp;base64,${readB64(rel)}`;
 
 const BASE_CSS = `
@@ -63,15 +64,15 @@ function html(inner, extraCss = "") {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8" /><style>${BASE_CSS}${extraCss}</style></head><body><div class="canvas">${inner}</div></body></html>`;
 }
 
-function browser({ src, width, left, top, z = 1, rotate = 0 }) {
-  return `<div class="browser" style="width:${width}px;left:${left}px;top:${top}px;z-index:${z};transform:rotate(${rotate}deg)">
+function browser({ src, width, left, top, z = 1, rotate = 0, className = "" }) {
+  return `<div class="browser ${className}" style="width:${width}px;left:${left}px;top:${top}px;z-index:${z};transform:rotate(${rotate}deg)">
     <div class="browser-bar"><i></i><i></i><i></i></div>
     <img src="${shot(src)}" alt="" />
   </div>`;
 }
 
-function phone({ src, width, left, top, z = 1, rotate = 0 }) {
-  return `<div class="phone" style="width:${width}px;left:${left}px;top:${top}px;z-index:${z};transform:rotate(${rotate}deg)">
+function phone({ src, width, left, top, z = 1, rotate = 0, className = "" }) {
+  return `<div class="phone ${className}" style="width:${width}px;left:${left}px;top:${top}px;z-index:${z};transform:rotate(${rotate}deg)">
     <div class="notch"></div>
     <div class="screen"><img src="${shot(src)}" alt="" /></div>
   </div>`;
@@ -81,13 +82,28 @@ function phone({ src, width, left, top, z = 1, rotate = 0 }) {
 
 const templates = [];
 
-// 01 — Portada: web de escritorio + dos celulares
+// 01 — Portada: foto principal + mockups de proyectos
 templates.push({
   name: "01-portada",
   html: html(
-    `${browser({ src: "public/Images/paginas/kura.webp", width: 1020, left: 90, top: 110 })}
-    ${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 286, left: 100, top: 545, z: 2, rotate: -5 })}
-    ${phone({ src: "public/Images/paginas/turnomaster/movil-1.webp", width: 286, left: 814, top: 585, z: 3, rotate: 5 })}`,
+    `<div class="cover-photo"><img src="data:image/jpeg;base64,${geminiB64}" alt="" /></div>
+    ${browser({ src: "public/Images/paginas/turnomaster.webp", width: 390, left: 60, top: 840, z: 2, rotate: -2, className: "sm" })}
+    ${phone({ src: "public/Images/paginas/espartagym/movil-1.webp", width: 210, left: 880, top: 75, z: 3, rotate: 4, className: "sm" })}
+    ${browser({ src: "public/Images/paginas/argentista.webp", width: 350, left: 800, top: 860, z: 4, rotate: 2, className: "sm" })}`,
+    `
+    .cover-photo {
+      position: absolute; width: 660px; height: 880px; left: 270px; top: 160px;
+      border-radius: 32px; overflow: hidden; background: #fff; z-index: 1;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.18), 0 4px 18px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
+    }
+    .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .browser.sm { border-radius: 18px; }
+    .browser.sm .browser-bar { height: 30px; gap: 7px; padding: 0 14px; }
+    .browser.sm .browser-bar i { width: 8px; height: 8px; }
+    .phone.sm { padding: 8px; border-radius: 34px; }
+    .phone.sm .screen { border-radius: 27px; }
+    .phone.sm .notch { top: 16px; width: 64px; height: 16px; }
+  `,
   ),
 });
 
