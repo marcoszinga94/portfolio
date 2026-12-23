@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 /**
  * Genera imágenes 1200x1200 para publicaciones de servicios en Mercado Libre.
  *
- * Las piezas visuales usan capturas reales de proyectos y la foto de portada,
- * sin textos, logos, marcas de agua, bordes ni datos de contacto superpuestos.
- * Las infografías de servicios, proceso y cotización van sobre fondo blanco.
+ * Todas las piezas van sobre fondo blanco con la identidad del portafolio
+ * (Manrope, acento #ff3b3b): portada con foto y mockups, proyectos reales e
+ * infografías de servicios, proceso y cotización.
  *
  * Salida: public/Images/MercadoLibre/01-portada.jpg … 06-para-cotizar.jpg
  *
@@ -106,14 +106,6 @@ const INFO_CSS = `
     width: 64px; height: 64px; border-radius: 18px; background: #fff2f2;
     display: grid; place-items: center; flex-shrink: 0;
   }
-  .chip {
-    display: inline-flex; align-items: center; font-size: 20px; font-weight: 600; color: #333;
-    background: #f7f7f7; border: 1px solid #ececec; border-radius: 9999px; padding: 8px 18px;
-  }
-  .tech {
-    display: inline-flex; align-items: center; font-size: 17px; font-weight: 700; color: #ff3b3b;
-    background: #fff2f2; border-radius: 9999px; padding: 5px 13px;
-  }
   .cta {
     display: flex; align-items: center; justify-content: center; gap: 14px;
     background: #ff3b3b; color: #fff; border-radius: 9999px; padding: 22px 32px;
@@ -139,17 +131,23 @@ function phone({ src, width, left, top, z = 1, rotate = 0, className = "" }) {
 
 const templates = [];
 
-// 01 — Portada: foto principal + mockups de proyectos
+// 01 — Portada: título + foto principal + mockups de proyectos
 templates.push({
   name: "01-portada",
   html: html(
-    `<div class="cover-photo"><img src="data:image/jpeg;base64,${geminiB64}" alt="" /></div>
-    ${browser({ src: "public/Images/paginas/turnomaster.webp", width: 390, left: 60, top: 840, z: 2, rotate: -2, className: "sm" })}
-    ${phone({ src: "public/Images/paginas/espartagym/movil-1.webp", width: 210, left: 880, top: 75, z: 3, rotate: 4, className: "sm" })}
-    ${browser({ src: "public/Images/paginas/argentista.webp", width: 350, left: 800, top: 860, z: 4, rotate: 2, className: "sm" })}`,
-    `
+    `<div class="info cover">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Servicios</div>
+        <h1>Desarrollo web y<br />software a medida</h1>
+      </div>
+    </div>
+    <div class="cover-photo"><img src="data:image/jpeg;base64,${geminiB64}" alt="" /></div>
+    ${browser({ src: "public/Images/paginas/turnomaster.webp", width: 380, left: 56, top: 835, z: 2, rotate: -2, className: "sm" })}
+    ${phone({ src: "public/Images/paginas/espartagym/movil-1.webp", width: 210, left: 868, top: 280, z: 3, rotate: 4, className: "sm" })}
+    ${browser({ src: "public/Images/paginas/argentista.webp", width: 350, left: 800, top: 850, z: 4, rotate: 2, className: "sm" })}`,
+    `${INFO_CSS}
     .cover-photo {
-      position: absolute; width: 660px; height: 880px; left: 270px; top: 160px;
+      position: absolute; width: 630px; height: 840px; left: 285px; top: 260px;
       border-radius: 32px; overflow: hidden; background: #fff; z-index: 1;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.18), 0 4px 18px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
     }
@@ -160,23 +158,11 @@ templates.push({
     .phone.sm { padding: 8px; border-radius: 34px; }
     .phone.sm .screen { border-radius: 27px; }
     .phone.sm .notch { top: 16px; width: 64px; height: 16px; }
-  `,
+    `,
   ),
 });
 
-// 02 — Servicios: presentación general, público y stack
-const techStack = [
-  "Astro",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js",
-  "Express",
-  "Supabase",
-  "Mercado Pago",
-  "C# Windows Forms",
-  "Python",
-];
+// 02 — Servicios: presentación general y pilares
 templates.push({
   name: "02-servicios",
   html: html(
@@ -184,57 +170,36 @@ templates.push({
       <div>
         <div class="eyebrow"><span class="dot"></span> Servicios</div>
         <h1>Desarrollo web,<br />sistemas de gestión<br />y software a medida</h1>
-        <p class="lead">Soluciones digitales funcionales para comercios, profesionales, pymes y clínicas.</p>
+        <p class="lead">Soluciones digitales funcionales.</p>
       </div>
       <div class="pillars">
         <div class="card pillar">
-          <div class="ibox">${icon("globe-simple", 34, "#ff3b3b")}</div>
+          <div class="ibox">${icon("globe-simple", 40, "#ff3b3b")}</div>
           <h3>Sitios web rápidos</h3>
           <p>Landing pages, webs corporativas y catálogos optimizados.</p>
         </div>
         <div class="card pillar">
-          <div class="ibox">${icon("desktop", 34, "#ff3b3b")}</div>
+          <div class="ibox">${icon("desktop", 40, "#ff3b3b")}</div>
           <h3>Software de escritorio</h3>
           <p>Aplicaciones para gestión interna y control operativo.</p>
         </div>
         <div class="card pillar">
-          <div class="ibox">${icon("cloud", 34, "#ff3b3b")}</div>
+          <div class="ibox">${icon("cloud", 40, "#ff3b3b")}</div>
           <h3>Plataformas SaaS</h3>
           <p>Plataformas a medida con cobros integrados.</p>
-        </div>
-      </div>
-      <div class="audience">
-        <span class="alabel">Para</span>
-        <span class="chip">Comercios</span>
-        <span class="chip">Profesionales</span>
-        <span class="chip">Pymes</span>
-        <span class="chip">Clínicas</span>
-      </div>
-      <div class="stack">
-        <span class="slabel">Tecnologías</span>
-        <div class="schips">
-          ${techStack.map((tech) => `<span class="chip">${tech}</span>`).join("")}
         </div>
       </div>
     </div>`,
     `${INFO_CSS}
     .info { justify-content: center; }
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 42px; }
-    .pillar { padding: 28px 26px; display: flex; flex-direction: column; gap: 14px; }
-    .pillar h3 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 6px; }
-    .pillar p { font-size: 22px; line-height: 1.38; color: #555; }
-    .audience { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
-    .alabel { font-size: 21px; font-weight: 700; margin-right: 4px; }
-    .stack {
-      margin-top: 32px; padding-top: 26px; border-top: 1px solid #e5e5e5;
-      display: flex; align-items: flex-start; gap: 20px;
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
+    .pillar {
+      padding: 40px 32px; min-height: 390px; display: flex; flex-direction: column;
+      justify-content: flex-start; gap: 18px;
     }
-    .slabel {
-      font-size: 18px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
-      color: #888; padding-top: 8px; flex-shrink: 0;
-    }
-    .schips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .schips .chip { font-size: 18px; padding: 7px 15px; }
+    .pillar .ibox { width: 72px; height: 72px; border-radius: 20px; }
+    .pillar h3 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .pillar p { font-size: 23px; line-height: 1.4; color: #555; }
     `,
   ),
 });
@@ -245,31 +210,26 @@ const developItems = [
     icon: "globe-simple",
     title: "Webs y catálogos",
     text: "Sitios web corporativos, landing pages y catálogos optimizados para SEO y dispositivos móviles.",
-    tags: ["Astro", "React", "TypeScript", "Tailwind CSS"],
   },
   {
     icon: "stack",
     title: "Aplicaciones web full-stack",
     text: "Plataformas a medida con autenticación, paneles administrativos y bases de datos en la nube.",
-    tags: ["Node.js", "Express", "Supabase"],
   },
   {
     icon: "credit-card",
     title: "Pagos y automatización",
     text: "Integración de pasarelas de pago (Mercado Pago) y automatización de flujos o recordatorios.",
-    tags: ["Mercado Pago"],
   },
   {
     icon: "desktop",
     title: "Software de escritorio",
     text: "Para gestión local, control operativo y herramientas internas.",
-    tags: ["C# Windows Forms", "Python"],
   },
   {
     icon: "wrench",
     title: "Mantenimiento y rendimiento",
     text: "Mantenimiento, refactorización, diagnóstico técnico y mejoras de rendimiento sobre proyectos existentes.",
-    tags: [],
   },
 ];
 templates.push({
@@ -288,11 +248,6 @@ templates.push({
               <div class="body">
                 <h3>${item.title}</h3>
                 <p>${item.text}</p>
-                ${
-                  item.tags.length
-                    ? `<div class="tags">${item.tags.map((tag) => `<span class="tech">${tag}</span>`).join("")}</div>`
-                    : ""
-                }
               </div>
             </div>`,
           )
@@ -305,29 +260,36 @@ templates.push({
     .list { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
     .item { flex: 1; display: flex; align-items: center; gap: 22px; padding: 16px 26px; }
     .item .ibox { width: 60px; height: 60px; border-radius: 16px; }
-    .item h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-    .item p { font-size: 21px; line-height: 1.35; color: #555; margin-top: 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .item h3 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .item p { font-size: 22px; line-height: 1.4; color: #555; margin-top: 6px; }
     `,
   ),
 });
 
-// 04 — Grilla con los cinco proyectos publicados
+// 04 — Título + grilla con los cinco proyectos publicados
 templates.push({
   name: "04-proyectos",
   html: html(
-    `<div class="bento">
-      <div class="tile kura"><img src="${shot("public/Images/paginas/kura.webp")}" alt="" /></div>
-      <div class="tile esparta"><img src="${shot("public/Images/paginas/espartagym.webp")}" alt="" /></div>
-      <div class="tile turno"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
-      <div class="tile socorro"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
-      <div class="tile argentista"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
+    `<div class="info projects">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Proyectos</div>
+        <h1>Proyectos reales en producción</h1>
+      </div>
+      <div class="bento">
+        <div class="tile kura"><img src="${shot("public/Images/paginas/kura.webp")}" alt="" /></div>
+        <div class="tile esparta"><img src="${shot("public/Images/paginas/espartagym.webp")}" alt="" /></div>
+        <div class="tile turno"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
+        <div class="tile socorro"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
+        <div class="tile argentista"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
+      </div>
     </div>`,
-    `
+    `${INFO_CSS}
+    .info.projects { padding: 64px 72px; }
+    .info.projects h1 { font-size: 52px; }
     .bento {
-      position: absolute; inset: 70px; display: grid;
+      flex: 1; margin-top: 28px; display: grid;
       grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: 340px 320px 352px;
+      grid-template-rows: 300px 291px 309px;
       gap: 24px;
     }
     .tile {
@@ -335,11 +297,10 @@ templates.push({
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
     }
     .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    .kura { grid-column: span 7; }
-    .esparta { grid-column: span 5; }
+    .kura, .esparta { grid-column: span 6; }
     .turno, .socorro { grid-column: span 6; }
     .argentista { grid-column: span 12; }
-  `,
+    `,
   ),
 });
 
