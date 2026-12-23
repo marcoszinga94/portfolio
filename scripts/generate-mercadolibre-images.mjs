@@ -34,23 +34,22 @@ const shot = (rel) => `data:image/webp;base64,${readB64(rel)}`;
 
 const BASE_CSS = `
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: #000; }
-  .canvas { position: relative; overflow: hidden; background: #000; width: ${SIZE}px; height: ${SIZE}px; }
-  .aurora { position: absolute; border-radius: 9999px; filter: blur(170px); }
+  html, body { background: #fff; }
+  .canvas { position: relative; overflow: hidden; background: #fff; width: ${SIZE}px; height: ${SIZE}px; }
   .browser {
-    position: absolute; overflow: hidden; border-radius: 24px; background: #181818;
-    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px #313131;
+    position: absolute; overflow: hidden; border-radius: 24px; background: #fff;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.16), 0 4px 18px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
   }
   .browser-bar {
     height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 20px;
-    background: #181818; border-bottom: 1px solid #313131;
+    background: #f4f4f4; border-bottom: 1px solid #e5e5e5;
   }
-  .browser-bar i { width: 12px; height: 12px; border-radius: 9999px; background: #313131; }
+  .browser-bar i { width: 12px; height: 12px; border-radius: 9999px; background: #cfcfcf; }
   .browser-bar i:first-child { background: #ff3b3b; }
   .browser img { display: block; width: 100%; height: auto; }
   .phone {
-    position: absolute; padding: 10px; border-radius: 46px; background: #0b0b0b;
-    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px #313131;
+    position: absolute; padding: 10px; border-radius: 46px; background: #111;
+    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.22), 0 4px 18px rgba(0, 0, 0, 0.12);
   }
   .phone .screen { position: relative; overflow: hidden; border-radius: 36px; background: #000; }
   .phone .screen img { display: block; width: 100%; height: auto; }
@@ -78,11 +77,6 @@ function phone({ src, width, left, top, z = 1, rotate = 0 }) {
   </div>`;
 }
 
-const AURORAS = `
-  <div class="aurora" style="width:860px;height:860px;background:#ff3b3b;left:-300px;top:-340px;opacity:.20"></div>
-  <div class="aurora" style="width:760px;height:760px;background:#ff7676;right:-300px;bottom:-320px;opacity:.13"></div>
-`;
-
 /* ----------------------------- Imágenes ----------------------------- */
 
 const templates = [];
@@ -91,8 +85,7 @@ const templates = [];
 templates.push({
   name: "01-portada",
   html: html(
-    `${AURORAS}
-    ${browser({ src: "public/Images/paginas/kura.webp", width: 1020, left: 90, top: 110 })}
+    `${browser({ src: "public/Images/paginas/kura.webp", width: 1020, left: 90, top: 110 })}
     ${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 286, left: 100, top: 545, z: 2, rotate: -5 })}
     ${phone({ src: "public/Images/paginas/turnomaster/movil-1.webp", width: 286, left: 814, top: 585, z: 3, rotate: 5 })}`,
   ),
@@ -102,8 +95,7 @@ templates.push({
 templates.push({
   name: "02-webs",
   html: html(
-    `${AURORAS}
-    ${browser({ src: "public/Images/paginas/elsocorro.webp", width: 880, left: 160, top: 120 })}
+    `${browser({ src: "public/Images/paginas/elsocorro.webp", width: 880, left: 160, top: 120 })}
     ${browser({ src: "public/Images/paginas/turnomaster.webp", width: 520, left: 68, top: 740, z: 2 })}
     ${browser({ src: "public/Images/paginas/argentista.webp", width: 520, left: 612, top: 740, z: 3 })}`,
   ),
@@ -113,8 +105,7 @@ templates.push({
 templates.push({
   name: "03-sistemas",
   html: html(
-    `${AURORAS}
-    ${browser({ src: "public/Images/paginas/kura-medical/escritorio-2.webp", width: 960, left: 80, top: 110 })}
+    `${browser({ src: "public/Images/paginas/kura-medical/escritorio-2.webp", width: 960, left: 80, top: 110 })}
     ${browser({ src: "public/Images/paginas/espartagym/escritorio-2.webp", width: 660, left: 470, top: 560, z: 2 })}
     ${phone({ src: "public/Images/paginas/kura-medical/movil-2.webp", width: 270, left: 100, top: 580, z: 3 })}`,
   ),
@@ -124,8 +115,7 @@ templates.push({
 templates.push({
   name: "04-proyectos",
   html: html(
-    `${AURORAS}
-    <div class="bento">
+    `<div class="bento">
       <div class="tile kura"><img src="${shot("public/Images/paginas/kura.webp")}" alt="" /></div>
       <div class="tile esparta"><img src="${shot("public/Images/paginas/espartagym.webp")}" alt="" /></div>
       <div class="tile turno"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
@@ -140,8 +130,8 @@ templates.push({
       gap: 24px;
     }
     .tile {
-      overflow: hidden; border-radius: 24px; background: #181818;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px #313131;
+      overflow: hidden; border-radius: 24px; background: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
     }
     .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .kura { grid-column: span 7; }
@@ -156,8 +146,7 @@ templates.push({
 templates.push({
   name: "05-movil",
   html: html(
-    `${AURORAS}
-    ${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 300, left: 90, top: 320 })}
+    `${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 300, left: 90, top: 320 })}
     ${phone({ src: "public/Images/paginas/turnomaster/movil-1.webp", width: 300, left: 450, top: 250, z: 2 })}
     ${phone({ src: "public/Images/paginas/espartagym/movil-1.webp", width: 300, left: 810, top: 320, z: 3 })}`,
   ),
@@ -167,8 +156,7 @@ templates.push({
 templates.push({
   name: "06-marcos",
   html: html(
-    `${AURORAS}
-    <div class="avatar"><img src="data:image/webp;base64,${selfieB64}" alt="" /></div>
+    `<div class="avatar"><img src="data:image/webp;base64,${selfieB64}" alt="" /></div>
     <div class="row">
       <div class="mini"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
       <div class="mini"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
@@ -178,15 +166,15 @@ templates.push({
     .avatar {
       position: absolute; width: 600px; height: 600px; left: 300px; top: 150px;
       border-radius: 9999px; overflow: hidden; border: 8px solid #ff3b3b;
-      box-shadow: 0 0 0 22px rgba(255, 59, 59, 0.12), 0 0 110px rgba(255, 59, 59, 0.28);
+      box-shadow: 0 0 0 22px rgba(255, 59, 59, 0.1), 0 28px 70px rgba(0, 0, 0, 0.18);
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92) brightness(0.98); }
     .row {
       position: absolute; left: 60px; top: 848px; display: flex; gap: 24px;
     }
     .mini {
-      width: 344px; height: 194px; overflow: hidden; border-radius: 20px; background: #181818;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px #313131;
+      width: 344px; height: 194px; overflow: hidden; border-radius: 20px; background: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
     }
     .mini img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   `,
@@ -311,7 +299,7 @@ try {
 
     const { data: b64 } = await cdp.send("Page.captureScreenshot", {
       format: "jpeg",
-      quality: 92,
+      quality: 94,
     });
     const out = path.join(OUT_DIR, `${t.name}.jpg`);
     writeFileSync(out, Buffer.from(b64, "base64"));
