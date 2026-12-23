@@ -7,12 +7,11 @@ import { fileURLToPath } from "node:url";
 /**
  * Genera imágenes 1200x1200 para publicaciones de servicios en Mercado Libre.
  *
- * Las primeras seis piezas usan capturas reales de proyectos y foto del
- * profesional, sin textos, logos, marcas de agua, bordes ni datos de contacto
- * superpuestos. Las piezas 07 a 10 son infografías de servicios, proceso y
- * cotización sobre fondo blanco.
+ * Las piezas visuales usan capturas reales de proyectos y la foto de portada,
+ * sin textos, logos, marcas de agua, bordes ni datos de contacto superpuestos.
+ * Las infografías de servicios, proceso y cotización van sobre fondo blanco.
  *
- * Salida: public/Images/MercadoLibre/01-portada.jpg … 10-para-cotizar.jpg
+ * Salida: public/Images/MercadoLibre/01-portada.jpg … 06-para-cotizar.jpg
  *
  * Uso:
  *   npm run generate-mercadolibre
@@ -30,7 +29,6 @@ function readB64(rel) {
   return readFileSync(path.join(ROOT, rel)).toString("base64");
 }
 
-const selfieB64 = readB64("src/assets/selfie.webp");
 const geminiB64 = readB64("src/assets/mercadolibre-portada-gemini.jpeg");
 const fontB64 = readB64(
   "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -166,97 +164,7 @@ templates.push({
   ),
 });
 
-// 02 — Webs institucionales y landing pages en ventanas de navegador
-templates.push({
-  name: "02-webs",
-  html: html(
-    `${browser({ src: "public/Images/paginas/elsocorro.webp", width: 880, left: 160, top: 120 })}
-    ${browser({ src: "public/Images/paginas/turnomaster.webp", width: 520, left: 68, top: 740, z: 2 })}
-    ${browser({ src: "public/Images/paginas/argentista.webp", width: 520, left: 612, top: 740, z: 3 })}`,
-  ),
-});
-
-// 03 — Sistemas de gestión: paneles en escritorio + panel móvil
-templates.push({
-  name: "03-sistemas",
-  html: html(
-    `${browser({ src: "public/Images/paginas/kura-medical/escritorio-2.webp", width: 960, left: 80, top: 110 })}
-    ${browser({ src: "public/Images/paginas/espartagym/escritorio-2.webp", width: 660, left: 470, top: 560, z: 2 })}
-    ${phone({ src: "public/Images/paginas/kura-medical/movil-2.webp", width: 270, left: 100, top: 580, z: 3 })}`,
-  ),
-});
-
-// 04 — Grilla con los cinco proyectos publicados
-templates.push({
-  name: "04-proyectos",
-  html: html(
-    `<div class="bento">
-      <div class="tile kura"><img src="${shot("public/Images/paginas/kura.webp")}" alt="" /></div>
-      <div class="tile esparta"><img src="${shot("public/Images/paginas/espartagym.webp")}" alt="" /></div>
-      <div class="tile turno"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
-      <div class="tile socorro"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
-      <div class="tile argentista"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
-    </div>`,
-    `
-    .bento {
-      position: absolute; inset: 70px; display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: 340px 320px 352px;
-      gap: 24px;
-    }
-    .tile {
-      overflow: hidden; border-radius: 24px; background: #fff;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
-    }
-    .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    .kura { grid-column: span 7; }
-    .esparta { grid-column: span 5; }
-    .turno, .socorro { grid-column: span 6; }
-    .argentista { grid-column: span 12; }
-  `,
-  ),
-});
-
-// 05 — Diseño responsive: tres celulares
-templates.push({
-  name: "05-movil",
-  html: html(
-    `${phone({ src: "public/Images/paginas/kura-medical/movil-1.webp", width: 300, left: 90, top: 320 })}
-    ${phone({ src: "public/Images/paginas/turnomaster/movil-1.webp", width: 300, left: 450, top: 250, z: 2 })}
-    ${phone({ src: "public/Images/paginas/espartagym/movil-1.webp", width: 300, left: 810, top: 320, z: 3 })}`,
-  ),
-});
-
-// 06 — Profesional + proyectos reales
-templates.push({
-  name: "06-marcos",
-  html: html(
-    `<div class="avatar"><img src="data:image/webp;base64,${selfieB64}" alt="" /></div>
-    <div class="row">
-      <div class="mini"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
-      <div class="mini"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
-      <div class="mini"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
-    </div>`,
-    `
-    .avatar {
-      position: absolute; width: 600px; height: 600px; left: 300px; top: 150px;
-      border-radius: 9999px; overflow: hidden; border: 8px solid #ff3b3b;
-      box-shadow: 0 0 0 22px rgba(255, 59, 59, 0.1), 0 28px 70px rgba(0, 0, 0, 0.18);
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92) brightness(0.98); }
-    .row {
-      position: absolute; left: 60px; top: 848px; display: flex; gap: 24px;
-    }
-    .mini {
-      width: 344px; height: 194px; overflow: hidden; border-radius: 20px; background: #fff;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
-    }
-    .mini img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  `,
-  ),
-});
-
-// 07 — Servicios: presentación general, público y stack
+// 02 — Servicios: presentación general, público y stack
 const techStack = [
   "Astro",
   "React",
@@ -270,7 +178,7 @@ const techStack = [
   "Python",
 ];
 templates.push({
-  name: "07-servicios",
+  name: "02-servicios",
   html: html(
     `<div class="info">
       <div>
@@ -331,7 +239,7 @@ templates.push({
   ),
 });
 
-// 08 — Qué puedo desarrollar
+// 03 — Qué puedo desarrollar
 const developItems = [
   {
     icon: "globe-simple",
@@ -365,7 +273,7 @@ const developItems = [
   },
 ];
 templates.push({
-  name: "08-que-desarrollo",
+  name: "03-que-desarrollo",
   html: html(
     `<div class="info">
       <div>
@@ -404,7 +312,38 @@ templates.push({
   ),
 });
 
-// 09 — Forma de trabajo
+// 04 — Grilla con los cinco proyectos publicados
+templates.push({
+  name: "04-proyectos",
+  html: html(
+    `<div class="bento">
+      <div class="tile kura"><img src="${shot("public/Images/paginas/kura.webp")}" alt="" /></div>
+      <div class="tile esparta"><img src="${shot("public/Images/paginas/espartagym.webp")}" alt="" /></div>
+      <div class="tile turno"><img src="${shot("public/Images/paginas/turnomaster.webp")}" alt="" /></div>
+      <div class="tile socorro"><img src="${shot("public/Images/paginas/elsocorro.webp")}" alt="" /></div>
+      <div class="tile argentista"><img src="${shot("public/Images/paginas/argentista.webp")}" alt="" /></div>
+    </div>`,
+    `
+    .bento {
+      position: absolute; inset: 70px; display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 340px 320px 352px;
+      gap: 24px;
+    }
+    .tile {
+      overflow: hidden; border-radius: 24px; background: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px #e5e5e5;
+    }
+    .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .kura { grid-column: span 7; }
+    .esparta { grid-column: span 5; }
+    .turno, .socorro { grid-column: span 6; }
+    .argentista { grid-column: span 12; }
+  `,
+  ),
+});
+
+// 05 — Forma de trabajo
 const processSteps = [
   {
     title: "Relevamiento inicial",
@@ -424,7 +363,7 @@ const processSteps = [
   },
 ];
 templates.push({
-  name: "09-forma-de-trabajo",
+  name: "05-forma-de-trabajo",
   html: html(
     `<div class="info">
       <div>
@@ -458,9 +397,9 @@ templates.push({
   ),
 });
 
-// 10 — Qué necesito para cotizar
+// 06 — Qué necesito para cotizar
 templates.push({
-  name: "10-para-cotizar",
+  name: "06-para-cotizar",
   html: html(
     `<div class="info">
       <div>
